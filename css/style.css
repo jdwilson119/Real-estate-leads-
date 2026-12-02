@@ -643,3 +643,5 @@ form.enquiry {
 .form-status { font-size: 14px; color: var(--gold-soft); min-height: 1.4em; margin: 0; }
 
 .site-footer .brand { color: var(--text); }
+
+.prose p.founder-line strong { font-weight: 500; color: var(--text); font-size: 19px; line-height: 1.6; }
