@@ -1,5 +1,5 @@
 /* ==========================================================================
-   OMNI AI — 3D landing hub (three.js r128)
+   OMNI TEMPUS — 3D landing hub (three.js r128)
    A glowing core with orbiting "portals" to every page of the site.
    ========================================================================== */
 (function () {
@@ -28,7 +28,7 @@
   const RED = 0xe3121b, RED_BRIGHT = 0xff2a32, GOLD = 0xc9a24a, GOLD_SOFT = 0xe2c47c;
 
   const PORTALS = [
-    { href: "about.html", title: "About Us", sub: "What Omni AI does", n: "01" },
+    { href: "about.html", title: "About Us", sub: "What Omni Tempus does", n: "01" },
     { href: "founder.html", title: "Meet Jonny", sub: "The founder", n: "02" },
     { href: "who-we-help.html", title: "Who We Help", sub: "Find your hidden costs", n: "03" },
     { href: "contact.html", title: "Enquire", sub: "Email & phone", n: "04" },
@@ -111,6 +111,39 @@
   core.add(coreGlow);
   const coreGlowGold = sprite(goldGlowTex, 2.6, 0.35);
   core.add(coreGlowGold);
+
+  // Clock dial around the core (Omni Tempus = "all time"): faces the camera, 12 gold marks + a sweeping hand
+  const dial = new THREE.Group();
+  scene.add(dial);
+  const dialRing = new THREE.Mesh(
+    new THREE.TorusGeometry(2.45, 0.012, 8, 160),
+    new THREE.MeshBasicMaterial({ color: GOLD, transparent: true, opacity: 0.55 })
+  );
+  dial.add(dialRing);
+  for (let i = 0; i < 12; i++) {
+    const major = i % 3 === 0;
+    const len = major ? 0.34 : 0.18;
+    const tick = new THREE.Mesh(
+      new THREE.BoxGeometry(major ? 0.06 : 0.035, len, 0.02),
+      new THREE.MeshBasicMaterial({ color: major ? GOLD_SOFT : GOLD, transparent: true, opacity: major ? 0.95 : 0.7 })
+    );
+    const a = (i / 12) * Math.PI * 2;
+    const r = 2.45 - 0.08 - len / 2;
+    tick.position.set(Math.sin(a) * r, Math.cos(a) * r, 0);
+    tick.rotation.z = -a;
+    dial.add(tick);
+  }
+  const handPivot = new THREE.Group();
+  dial.add(handPivot);
+  const hand = new THREE.Mesh(
+    new THREE.BoxGeometry(0.035, 1.05, 0.02),
+    new THREE.MeshBasicMaterial({ color: GOLD_SOFT, transparent: true, opacity: 0.9 })
+  );
+  hand.position.set(0, 1.0 + 1.05 / 2, 0.0);
+  handPivot.add(hand);
+  const handTip = sprite(goldGlowTex, 0.45, 0.9);
+  handTip.position.set(0, 2.05, 0);
+  handPivot.add(handTip);
 
   // Orbital rings
   function ring(radius, color, opacity, tube) {
@@ -393,6 +426,9 @@
     ringC.rotation.y = -t * 0.07;
     halo.rotation.y = -t * 0.04;
     dust.rotation.y = t * 0.008;
+    // the dial always faces the viewer; the hand sweeps a full turn every 60 seconds
+    dial.quaternion.copy(camera.quaternion);
+    handPivot.rotation.z = -(clock.elapsedTime / 60) * Math.PI * 2;
 
     satellites.forEach((s) => {
       s.a += dt * s.speed * speed;

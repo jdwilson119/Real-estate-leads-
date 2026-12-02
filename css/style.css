@@ -1,5 +1,5 @@
 /* ==========================================================================
-   OMNI AI — shared styles
+   OMNI TEMPUS — shared styles
    Palette: black, red, a hint of gold
    ========================================================================== */
 
@@ -100,11 +100,13 @@ a { color: inherit; }
 .brand {
   display: inline-flex; align-items: center; gap: 12px;
   text-decoration: none;
-  font-family: var(--font-display); font-weight: 600;
-  letter-spacing: 0.08em; font-size: 15px;
+  font-family: "Cinzel", Georgia, "Times New Roman", serif; font-weight: 700;
+  letter-spacing: 0.14em; font-size: 17px; white-space: nowrap;
 }
-.brand-mark { width: 34px; height: 34px; flex: none; }
-.brand span b { color: var(--red); font-weight: 600; }
+.brand-mark { width: 46px; height: 46px; flex: none; }
+.brand span b { color: var(--gold); font-weight: 700; }
+@media (max-width: 380px) { .brand { font-size: 15px; letter-spacing: 0.1em; } .brand-mark { width: 34px; height: 34px; } }
+.motto { font-family: "Cinzel", Georgia, serif; letter-spacing: 0.12em; color: var(--gold); font-size: 12.5px; }
 
 .nav { display: flex; align-items: center; gap: 6px; }
 .nav a {
@@ -399,7 +401,7 @@ body.is-entering .veil { opacity: 1; }
   padding: 96px var(--gutter) 28px;
 }
 
-.hub-intro { max-width: 600px; pointer-events: auto; }
+.hub-intro { max-width: 680px; pointer-events: auto; }
 .hub-intro h1 { font-size: clamp(32px, 4.4vw, 60px); margin-top: 14px; }
 .hub-intro p { color: var(--muted); margin: 18px 0 0; font-size: clamp(15px, 1.5vw, 18px); max-width: 430px; }
 
@@ -639,3 +641,5 @@ form.enquiry {
 }
 .form-note { color: var(--faint); font-size: 13px; margin: 0; }
 .form-status { font-size: 14px; color: var(--gold-soft); min-height: 1.4em; margin: 0; }
+
+.site-footer .brand { color: var(--text); }

@@ -1,6 +1,6 @@
-# Omni AI website
+# Omni Tempus website
 
-Static website for Omni AI: black, red and gold, with an interactive 3D landing hub.
+Static website for Omni Tempus (AI automation agency): black, red and gold, with an interactive 3D landing hub.
 
 ## Pages
 - `index.html`: 3D hub (drag to rotate, click a node to open a page)

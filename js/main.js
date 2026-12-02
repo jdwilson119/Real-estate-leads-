@@ -1,5 +1,5 @@
 /* ==========================================================================
-   OMNI AI — shared site script
+   OMNI TEMPUS — shared site script
    ========================================================================== */
 
 /* ---- EDIT YOUR CONTACT DETAILS HERE (used across every page) ---- */
