@@ -645,3 +645,12 @@ form.enquiry {
 .site-footer .brand { color: var(--text); }
 
 .prose p.founder-line strong { font-weight: 500; color: var(--text); font-size: 19px; line-height: 1.6; }
+
+/* "| AI Automation Agency" next to the wordmark */
+.brand-tag {
+  font-family: var(--font-body); font-weight: 500; font-size: 12.5px;
+  letter-spacing: 0.06em; color: var(--muted);
+  margin-left: 12px; white-space: nowrap;
+}
+@media (max-width: 1120px) { .site-header .brand-tag { display: none; } }
+@media (max-width: 560px) { .site-footer .brand { flex-wrap: wrap; white-space: normal; } .site-footer .brand-tag { margin-left: 0; } }
