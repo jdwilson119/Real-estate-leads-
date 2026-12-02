@@ -112,38 +112,100 @@
   const coreGlowGold = sprite(goldGlowTex, 2.6, 0.35);
   core.add(coreGlowGold);
 
-  // Clock dial around the core (Omni Tempus = "all time"): faces the camera, 12 gold marks + a sweeping hand
+  // Background clock (Omni Tempus = "all time"): a large Roman-numeral clock face behind the orb,
+  // always facing the viewer and showing the visitor's real local time.
   const dial = new THREE.Group();
   scene.add(dial);
-  const dialRing = new THREE.Mesh(
-    new THREE.TorusGeometry(2.45, 0.012, 8, 160),
-    new THREE.MeshBasicMaterial({ color: GOLD, transparent: true, opacity: 0.55 })
-  );
-  dial.add(dialRing);
-  for (let i = 0; i < 12; i++) {
-    const major = i % 3 === 0;
-    const len = major ? 0.34 : 0.18;
-    const tick = new THREE.Mesh(
-      new THREE.BoxGeometry(major ? 0.06 : 0.035, len, 0.02),
-      new THREE.MeshBasicMaterial({ color: major ? GOLD_SOFT : GOLD, transparent: true, opacity: major ? 0.95 : 0.7 })
-    );
-    const a = (i / 12) * Math.PI * 2;
-    const r = 2.45 - 0.08 - len / 2;
-    tick.position.set(Math.sin(a) * r, Math.cos(a) * r, 0);
-    tick.rotation.z = -a;
-    dial.add(tick);
+  const CLOCK_Z = -5;          // distance behind the orb
+  const CLOCK_SIZE = 13;       // world units across
+
+  const faceCanvas = document.createElement("canvas");
+  faceCanvas.width = faceCanvas.height = 2048;
+  const faceTex = new THREE.CanvasTexture(faceCanvas);
+  faceTex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+  function drawFace() {
+    const c = faceCanvas.getContext("2d"), S = 2048, C = S / 2;
+    c.clearRect(0, 0, S, S);
+    c.lineCap = "round";
+    const ring = (r, color, w) => { c.beginPath(); c.arc(C, C, r, 0, Math.PI * 2); c.strokeStyle = color; c.lineWidth = w; c.stroke(); };
+    ring(990, "rgba(201,162,74,0.55)", 6);
+    ring(955, "rgba(201,162,74,0.25)", 2);
+    ring(640, "rgba(227,18,27,0.35)", 3);
+    // 60 minute marks, longer at the hours
+    for (let i = 0; i < 60; i++) {
+      const a = (i / 60) * Math.PI * 2, hour = i % 5 === 0;
+      const r1 = hour ? 880 : 920, r2 = 950;
+      c.beginPath();
+      c.moveTo(C + Math.sin(a) * r1, C - Math.cos(a) * r1);
+      c.lineTo(C + Math.sin(a) * r2, C - Math.cos(a) * r2);
+      c.strokeStyle = hour ? "rgba(226,196,124,0.85)" : "rgba(201,162,74,0.4)";
+      c.lineWidth = hour ? 10 : 4;
+      c.stroke();
+    }
+    // Roman numerals, upright, in the same Roman capitals as the logo
+    const numerals = ["XII", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI"];
+    c.fillStyle = "rgba(226,196,124,0.7)";
+    c.textAlign = "center";
+    c.textBaseline = "middle";
+    c.font = '700 110px Cinzel, Georgia, "Times New Roman", serif';
+    numerals.forEach((n, i) => {
+      const a = (i / 12) * Math.PI * 2;
+      c.fillText(n, C + Math.sin(a) * 765, C - Math.cos(a) * 765 + 6);
+    });
+    // motto under the centre
+    c.font = '700 44px Cinzel, Georgia, serif';
+    c.fillStyle = "rgba(227,18,27,0.55)";
+    c.fillText("TEMPVS  SERVAMVS", C, C + 470);
+    faceTex.needsUpdate = true;
   }
-  const handPivot = new THREE.Group();
-  dial.add(handPivot);
-  const hand = new THREE.Mesh(
-    new THREE.BoxGeometry(0.035, 1.05, 0.02),
-    new THREE.MeshBasicMaterial({ color: GOLD_SOFT, transparent: true, opacity: 0.9 })
+  drawFace();
+  // Redraw once the Roman font has loaded so the numerals use it
+  if (document.fonts && document.fonts.load) document.fonts.load('700 110px Cinzel').then(drawFace).catch(() => {});
+
+  const face = new THREE.Mesh(
+    new THREE.PlaneGeometry(CLOCK_SIZE, CLOCK_SIZE),
+    new THREE.MeshBasicMaterial({ map: faceTex, transparent: true, depthWrite: false, opacity: 0.85 })
   );
-  hand.position.set(0, 1.0 + 1.05 / 2, 0.0);
-  handPivot.add(hand);
-  const handTip = sprite(goldGlowTex, 0.45, 0.9);
-  handTip.position.set(0, 2.05, 0);
-  handPivot.add(handTip);
+  face.position.z = CLOCK_Z;
+  dial.add(face);
+
+  // Hands: hour + minute in gold, second hand in red with a glowing tip
+  const unit = CLOCK_SIZE / 2048; // canvas px -> world units
+  function makeHand(lengthPx, widthPx, color, opacity, tailPx) {
+    const pivot = new THREE.Group();
+    pivot.position.z = CLOCK_Z + 0.02;
+    const len = (lengthPx + tailPx) * unit;
+    const m = new THREE.Mesh(
+      new THREE.PlaneGeometry(widthPx * unit, len),
+      new THREE.MeshBasicMaterial({ color, transparent: true, opacity, depthWrite: false })
+    );
+    m.position.y = len / 2 - tailPx * unit;
+    pivot.add(m);
+    dial.add(pivot);
+    return pivot;
+  }
+  const hourHand = makeHand(470, 22, GOLD, 0.6, 60);
+  const minuteHand = makeHand(700, 14, GOLD_SOFT, 0.6, 80);
+  const secondHand = makeHand(860, 6, RED_BRIGHT, 0.85, 140);
+  const secTip = sprite(redGlowTex, 0.7, 0.9);
+  secTip.position.y = 860 * unit;
+  secondHand.add(secTip);
+  const hub0 = new THREE.Mesh(new THREE.CircleGeometry(40 * unit, 32), new THREE.MeshBasicMaterial({ color: GOLD_SOFT, transparent: true, opacity: 0.8, depthWrite: false }));
+  hub0.position.z = CLOCK_Z + 0.04;
+  dial.add(hub0);
+
+  function setClockHands() {
+    const now = new Date();
+    const ms = now.getMilliseconds();
+    const s = now.getSeconds() + ms / 1000;
+    const m = now.getMinutes() + s / 60;
+    const h = (now.getHours() % 12) + m / 60;
+    // smooth sweep unless the visitor prefers reduced motion (then tick once a second)
+    const sec = reduceMotion ? Math.floor(s) : s;
+    secondHand.rotation.z = -(sec / 60) * Math.PI * 2;
+    minuteHand.rotation.z = -(m / 60) * Math.PI * 2;
+    hourHand.rotation.z = -(h / 12) * Math.PI * 2;
+  }
 
   // Orbital rings
   function ring(radius, color, opacity, tube) {
@@ -366,6 +428,8 @@
     // Shift the hub away from the headline: right on wide screens, down on tall ones
     if (aspect >= 1.2) camera.setViewOffset(w, h, -w * 0.17, 0, w, h);
     else camera.setViewOffset(w, h, 0, -h * 0.13, w, h);
+    // on phones the clock sits behind the headline, so keep it fainter there
+    face.material.opacity = aspect < 0.8 ? 0.5 : 0.85;
     camera.updateProjectionMatrix();
     if (typeof nodes !== "undefined") nodes.forEach((n) => (n.lw = 0));
   }
@@ -426,9 +490,9 @@
     ringC.rotation.y = -t * 0.07;
     halo.rotation.y = -t * 0.04;
     dust.rotation.y = t * 0.008;
-    // the dial always faces the viewer; the hand sweeps a full turn every 60 seconds
+    // the background clock always faces the viewer and shows the real time
     dial.quaternion.copy(camera.quaternion);
-    handPivot.rotation.z = -(clock.elapsedTime / 60) * Math.PI * 2;
+    setClockHands();
 
     satellites.forEach((s) => {
       s.a += dt * s.speed * speed;
