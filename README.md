@@ -1,1 +1,18 @@
-# Real-estate-leads-
+# Omni AI website
+
+Static website for Omni AI: black, red and gold, with an interactive 3D landing hub.
+
+## Pages
+- `index.html`: 3D hub (drag to rotate, click a node to open a page)
+- `about.html`: About us
+- `founder.html`: Meet Jonny
+- `who-we-help.html`: Who we help, with a hidden-cost calculator
+- `contact.html`: Enquiry page (email, phone and a form)
+
+## Editing
+- **Email and phone:** change `OMNI_CONFIG` at the top of `js/main.js`. Every page updates.
+- **Founder photo:** add `assets/jonny.jpg` and follow the comment in `founder.html`.
+- Styles live in `css/style.css`. The 3D scene is in `js/hub.js` (three.js r128, bundled in `js/vendor`).
+
+## Running it
+There's no build step. Open `index.html` or upload the folder to any static host (Netlify, Vercel, GitHub Pages, cPanel, etc.).

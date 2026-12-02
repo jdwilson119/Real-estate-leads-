@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Who We Help | Omni AI</title>
+<meta name="description" content="Omni AI helps any business automate the mundane, repetitive tasks that quietly cost them money.">
+<meta name="theme-color" content="#050505">
+<meta property="og:title" content="Who We Help | Omni AI">
+<meta property="og:description" content="Omni AI helps any business automate the mundane, repetitive tasks that quietly cost them money.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Unbounded:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="bg-canvas" aria-hidden="true"></canvas>
+<div class="bg-vignette" aria-hidden="true"></div>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="index.html" aria-label="Omni AI — home"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="bm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e2c47c"/><stop offset="1" stop-color="#c9a24a"/></linearGradient></defs><circle cx="20" cy="20" r="16" fill="none" stroke="#e3121b" stroke-width="2.5"/><path d="M20 4 A16 16 0 0 1 36 20" fill="none" stroke="url(#bm)" stroke-width="2.5" stroke-linecap="round"/><circle cx="20" cy="20" r="5.5" fill="#e3121b"/><circle cx="20" cy="20" r="2.2" fill="#e2c47c"/></svg><span>OMNI <b>AI</b></span></a>
+  <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav"><span></span></button>
+  <nav class="nav" id="site-nav" aria-label="Main">
+    <a href="index.html">Hub</a><a href="about.html">About</a><a href="founder.html">Founder</a><a href="who-we-help.html" aria-current="page">Who We Help</a><a href="contact.html" class="nav-cta">Enquire</a>
+  </nav>
+</header>
+<main id="main">
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow reveal">Who we help</span>
+    <h1 class="reveal" data-delay="1">Any business paying for work it <span class="accent">can't see.</span></h1>
+    <p class="lede reveal" data-delay="2">If your team spends time on tasks that are repetitive, rule-based or just plain tedious, you're paying for it in wages, delays and missed opportunities. That money rarely shows up anywhere. We help you find it and get it back.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="stats">
+      <div class="stat reveal" data-delay="1"><strong>Hours<em>.</em></strong><span>Lost every week to copy-paste, chasing and re-keying</span></div>
+      <div class="stat reveal" data-delay="2"><strong>Errors<em>.</em></strong><span>Creep in whenever people do the same thing by hand, again and again</span></div>
+      <div class="stat reveal" data-delay="3"><strong>Leads<em>.</em></strong><span>Go cold when follow-up depends on someone remembering</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">The invisible bill</span>
+      <h2>Work out what busywork is costing you.</h2>
+      <p>Move the sliders to match your business. Most owners are surprised by the number.</p>
+    </div>
+    <div class="calc reveal" id="cost-calc">
+      <div class="calc-inputs">
+        <div class="field"><label for="staff">People doing repetitive tasks <output id="staff-out">5</output></label><input type="range" id="staff" min="1" max="50" value="5"></div>
+        <div class="field"><label for="hours">Hours each, per week, on repetitive work <output id="hours-out">8 hrs</output></label><input type="range" id="hours" min="1" max="30" value="8"></div>
+        <div class="field"><label for="rate">Average cost per hour (wage + overheads) <output id="rate-out">£20</output></label><input type="range" id="rate" min="10" max="100" step="1" value="20"></div>
+        <div class="field"><label for="automate">Share we could realistically automate <output id="automate-out">60%</output></label><input type="range" id="automate" min="10" max="90" step="5" value="60"></div>
+      </div>
+      <div class="calc-output" aria-live="polite">
+        <span class="eyebrow">Potential yearly saving</span>
+        <div class="calc-big gold" id="calc-saving">£0</div>
+        <div class="calc-sub">out of <b id="calc-cost" style="color:var(--text)">£0</b> spent each year on repetitive work</div>
+        <div class="calc-split">
+          <div><strong id="calc-hours">0</strong><span>hours handed back to your team</span></div>
+          <div><strong id="calc-days">0</strong><span>working days freed up</span></div>
+        </div>
+        <p class="calc-note">Illustrative estimate based on 46 working weeks a year. Your real figure comes out of a free discovery call.</p>
+        <div><a class="btn btn-primary" href="contact.html" style="margin-top:8px">Get my real number <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Sound familiar?</span>
+      <h2>Tasks we take off your plate.</h2>
+    </div>
+    <div class="task-list reveal"><span>Manual data entry</span><span>Copying info between systems</span><span>Inbox sorting & replies</span><span>Chasing unpaid invoices</span><span>Booking & rescheduling</span><span>Lead follow-ups</span><span>Weekly reports</span><span>Quote & proposal drafting</span><span>Customer FAQs</span><span>Onboarding paperwork</span><span>Stock & order updates</span><span>Social media posting</span><span>CV screening</span><span>Expense processing</span><span>Meeting notes & actions</span></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Who it's for</span>
+      <h2>Built for businesses of any shape.</h2>
+      <p>If it's repetitive, it can probably be automated, whatever your sector.</p>
+    </div>
+    <div class="grid grid-3">
+      <article class="card reveal" data-delay="1"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21H3z"/><path d="M9 21v-6h6v6"/></svg></div><h3>Property &amp; estate agents</h3><p>Instant lead responses, viewing bookings, vendor updates and CRM housekeeping.</p></article>
+      <article class="card reveal" data-delay="2"><div class="icon gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/></svg></div><h3>Trades &amp; services</h3><p>Quotes, job scheduling, reminders and invoice chasing that run themselves.</p></article>
+      <article class="card reveal" data-delay="3"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></div><h3>Professional services</h3><p>Client onboarding, document prep, email triage and reporting for firms that bill by the hour.</p></article>
+      <article class="card reveal" data-delay="1"><div class="icon gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg></div><h3>Retail &amp; e-commerce</h3><p>Order updates, stock syncing, customer queries and review follow-ups.</p></article>
+      <article class="card reveal" data-delay="2"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></div><h3>Growing teams</h3><p>Hiring admin, onboarding and internal requests that scale without adding headcount.</p></article>
+      <article class="card reveal" data-delay="3"><div class="icon gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-6"/></svg></div><h3>Owner-run businesses</h3><p>Get your evenings back. Let the admin handle itself while you focus on customers.</p></article>
+    </div>
+  </div>
+</section>
+<section class="section">
+  <div class="container">
+    <div class="cta-band reveal">
+      <span class="eyebrow">Next step</span>
+      <h2 style="margin-top:14px">Find out what your busywork is <span class="accent">really</span> costing you.</h2>
+      <p>A free, no-pressure conversation. We'll map out where your team's time goes and show you what could run on autopilot.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="contact.html">Make an enquiry <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-ghost" href="index.html">Back to the hub</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <a class="brand" href="index.html" aria-label="Omni AI — home"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="bm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e2c47c"/><stop offset="1" stop-color="#c9a24a"/></linearGradient></defs><circle cx="20" cy="20" r="16" fill="none" stroke="#e3121b" stroke-width="2.5"/><path d="M20 4 A16 16 0 0 1 36 20" fill="none" stroke="url(#bm)" stroke-width="2.5" stroke-linecap="round"/><circle cx="20" cy="20" r="5.5" fill="#e3121b"/><circle cx="20" cy="20" r="2.2" fill="#e2c47c"/></svg><span>OMNI <b>AI</b></span></a>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="about.html">About</a><a href="founder.html">Founder</a><a href="who-we-help.html">Who We Help</a><a href="contact.html">Enquire</a>
+      <a href="#" data-email></a>
+    </nav>
+    <div>&copy; <span data-year></span> Omni AI. All rights reserved.</div>
+  </div>
+</footer>
+<script src="js/main.js"></script>
+</body>
+</html>
