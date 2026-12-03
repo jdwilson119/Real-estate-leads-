@@ -15,42 +15,148 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
-<body class="hub-body">
+<body>
+<div class="bg-grid" aria-hidden="true"></div>
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
-  <a class="brand" href="index.html" aria-label="Eden Decorators — home"><img class="brand-mark" src="assets/logo-mark.svg" alt="" width="40" height="40"><span class="brand-text"><span class="brand-name">EDEN DECORATORS <b>LTD</b></span><small class="brand-tag">Painting Contractors · Est. 1981</small></span></a>
+  <a class="brand" href="index.html" aria-label="Eden Decorators Ltd, home"><img class="brand-logo" src="assets/eden-logo.png" alt="Eden Decorators Ltd" width="295" height="139"></a>
   <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav"><span></span></button>
   <nav class="nav" id="site-nav" aria-label="Main">
     <a href="index.html" aria-current="page">Home</a><a href="about.html">About</a><a href="industrial.html">Industrial</a><a href="commercial.html">Commercial</a><a href="contact.html" class="nav-cta">Contact Us</a>
   </nav>
 </header>
-<div class="loader" aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="none" stroke="#0b2c47" stroke-width="2.5"/><path d="M20 4 A16 16 0 0 1 36 20" fill="none" stroke="#fff13a" stroke-width="2.5" stroke-linecap="round"/></svg></div>
-<canvas id="hub-canvas" aria-label="Interactive 3D scene: a paint roller surrounded by paint tins linking to each section. Drag to rotate, select a tin to open a page."></canvas>
-<div id="hub-labels" class="hub-labels"></div>
-<main id="main" class="hub-overlay">
-  <div class="hub-intro">
-    <span class="eyebrow">Established 1981 · Armagh, Northern Ireland</span>
-    <h1>Commercial and industrial <span class="hl">painting contractors.</span></h1>
-    <p>Trusted by schools, universities, hospitals, hotel chains and manufacturers across Northern Ireland for over four decades.</p>
-    <div class="btn-row hub-actions"><a class="btn btn-primary" href="contact.html">Request a quote</a><a class="btn btn-ghost" href="#" data-phone-link>Call <span data-phone></span></a></div>
-    <nav class="hub-fallback" aria-label="Explore">
-      <a href="about.html">About Us <span class="yellow">01</span></a>
-      <a href="industrial.html">Industrial Painting <span class="yellow">02</span></a>
-      <a href="commercial.html">Commercial Painting <span class="yellow">03</span></a>
-      <a href="contact.html">Get a Quote <span class="yellow">04</span></a>
-    </nav>
-  </div>
-  <div class="hub-bottom">
-    <div class="hub-hint">Drag to rotate · Select a section</div>
-    <div class="hub-ticker" aria-label="Highlights">
-      <div><strong>1981</strong>Year established</div>
-      <div><strong>6</strong>Counties covered</div>
-      <div><strong>In-house</strong>Quantity surveyor</div>
+<main id="main">
+<section class="banner" aria-roledescription="carousel" aria-label="Eden Decorators highlights">
+  <div class="slides">
+    <div class="slide is-active" data-slide="0" data-bg="assets/banner/slide-1.jpg" role="group" aria-roledescription="slide" aria-label="1 of 5">
+      <div class="slide-media fb-1" aria-hidden="true"><span class="fb-bars"><i></i><i></i><i></i></span></div>
+      <div class="container slide-content">
+        <span class="eyebrow">Established 1981 · Armagh, Northern Ireland</span>
+        <h1 class="slide-title">Commercial and industrial painting contractors.</h1>
+        <p>Trusted by schools, universities, hospitals, hotel chains and manufacturers across Northern Ireland for over four decades.</p>
+        <div class="btn-row"><a class="btn btn-primary" href="contact.html">Request a quote <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn-ghost" href="#" data-phone-link>Call <span data-phone></span></a></div>
+      </div>
+    </div>
+    <div class="slide" data-slide="1" data-bg="assets/banner/slide-2.jpg" role="group" aria-roledescription="slide" aria-label="2 of 5" aria-hidden="true">
+      <div class="slide-media fb-2" aria-hidden="true"><span class="fb-bars"><i></i><i></i><i></i></span></div>
+      <div class="container slide-content">
+        <span class="eyebrow">Industrial painting</span>
+        <h2 class="slide-title">Industrial painting and protective coatings.</h2>
+        <p>Shot blasting, spray coatings, industrial floors, cladding and steelwork for factories and plant.</p>
+        <div class="btn-row"><a class="btn btn-primary" href="industrial.html" tabindex="-1">Industrial services <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn-ghost" href="#" data-phone-link tabindex="-1">Call <span data-phone></span></a></div>
+      </div>
+    </div>
+    <div class="slide" data-slide="2" data-bg="assets/banner/slide-3.jpg" role="group" aria-roledescription="slide" aria-label="3 of 5" aria-hidden="true">
+      <div class="slide-media fb-3" aria-hidden="true"><span class="fb-bars"><i></i><i></i><i></i></span></div>
+      <div class="container slide-content">
+        <span class="eyebrow">Commercial painting</span>
+        <h2 class="slide-title">Commercial painting, scheduled around your business.</h2>
+        <p>Offices, shops, schools, hospitals and hotels, worked in evenings, at weekends and over holidays.</p>
+        <div class="btn-row"><a class="btn btn-primary" href="commercial.html" tabindex="-1">Commercial services <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn-ghost" href="#" data-phone-link tabindex="-1">Call <span data-phone></span></a></div>
+      </div>
+    </div>
+    <div class="slide" data-slide="3" data-bg="assets/banner/slide-4.jpg" role="group" aria-roledescription="slide" aria-label="4 of 5" aria-hidden="true">
+      <div class="slide-media fb-4" aria-hidden="true"><span class="fb-bars"><i></i><i></i><i></i></span></div>
+      <div class="container slide-content">
+        <span class="eyebrow">New build &amp; spraying</span>
+        <h2 class="slide-title">New build painting packages.</h2>
+        <p>Complete packages delivered to the main contractor&rsquo;s programme, including airless and multi-colour spraying.</p>
+        <div class="btn-row"><a class="btn btn-primary" href="about.html" tabindex="-1">What we offer <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn-ghost" href="#" data-phone-link tabindex="-1">Call <span data-phone></span></a></div>
+      </div>
+    </div>
+    <div class="slide" data-slide="4" data-bg="assets/banner/slide-5.jpg" role="group" aria-roledescription="slide" aria-label="5 of 5" aria-hidden="true">
+      <div class="slide-media fb-5" aria-hidden="true"><span class="fb-bars"><i></i><i></i><i></i></span></div>
+      <div class="container slide-content">
+        <span class="eyebrow">Across Northern Ireland</span>
+        <h2 class="slide-title">Covering all six counties.</h2>
+        <p>From our base on Scotch Street, Armagh, with an in-house Quantity Surveyor pricing every job.</p>
+        <div class="btn-row"><a class="btn btn-primary" href="contact.html" tabindex="-1">Contact us <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn-ghost" href="#" data-phone-link tabindex="-1">Call <span data-phone></span></a></div>
+      </div>
     </div>
   </div>
+  <div class="banner-controls container">
+    <div class="banner-tabs"><button class="banner-tab is-active" type="button" data-go="0" aria-label="Show slide 1: Eden Decorators"><span class="bar"><span></span></span><span class="lbl">Eden Decorators</span></button><button class="banner-tab" type="button" data-go="1" aria-label="Show slide 2: Industrial"><span class="bar"><span></span></span><span class="lbl">Industrial</span></button><button class="banner-tab" type="button" data-go="2" aria-label="Show slide 3: Commercial"><span class="bar"><span></span></span><span class="lbl">Commercial</span></button><button class="banner-tab" type="button" data-go="3" aria-label="Show slide 4: New build"><span class="bar"><span></span></span><span class="lbl">New build</span></button><button class="banner-tab" type="button" data-go="4" aria-label="Show slide 5: Coverage"><span class="bar"><span></span></span><span class="lbl">Coverage</span></button></div>
+    <div class="banner-nav">
+      <button class="banner-btn" type="button" data-prev aria-label="Previous slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <button class="banner-btn" type="button" data-pause aria-label="Pause slideshow"><svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+      <button class="banner-btn" type="button" data-next aria-label="Next slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="stats reveal">
+      <div class="stat"><strong>1981</strong><span>Established in Armagh</span></div>
+      <div class="stat"><strong>6</strong><span>Counties covered across Northern Ireland</span></div>
+      <div class="stat"><strong>In-house</strong><span>Quantity Surveyor pricing every job</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container split">
+    <div class="reveal">
+      <span class="eyebrow">About Eden Decorators</span>
+      <h2 style="margin-top:14px">A long-established painting contractor you can rely on.</h2>
+    </div>
+    <div class="prose reveal" data-delay="1">
+      <p>Eden Decorators has a team of <strong>highly experienced and fully trained painting technicians</strong>, with a client base ranging from schools and universities to hotel chains and hospitals.</p>
+      <p>Whether you need industrial or commercial painting, we can help. No job is too big or too small.</p>
+      <a class="btn btn-ghost" href="about.html" style="margin-top:8px">About us <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Our services</span>
+      <h2>Painting services for every type of building.</h2>
+    </div>
+    <div class="grid grid-3">
+      <a class="card card-link reveal" data-delay="1" href="industrial.html"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 20V9l6 4V9l6 4V5h4l2 15z"/><path d="M2 20h20"/></svg></div><h3>Industrial painting</h3><p>Shot blasting, spray coatings, floor painting, anti-condensation and solar reflective coatings, cladding and steelwork.</p><span class="more">Industrial services <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a class="card card-link reveal" data-delay="2" href="commercial.html"><div class="icon yellow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M12 6h.01M16 6h.01M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01"/></svg></div><h3>Commercial painting</h3><p>Offices, retail units and block properties, from a fresh coat of paint to a full renovation.</p><span class="more">Commercial services <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a class="card card-link reveal" data-delay="3" href="about.html"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11h6v10H7z"/><path d="M9 11V7h2v4"/><path d="M11 7h2"/><path d="M16 5h.01M19 3h.01M19 7h.01M16 9h.01M21 5h.01"/></svg></div><h3>New build &amp; spraying</h3><p>New build packages with airless and multi-colour spraying for large areas and hard-wearing finishes.</p><span class="more">What we offer <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Who we work for</span>
+      <h2>Trusted across education, healthcare, hospitality and industry.</h2>
+    </div>
+    <div class="chip-list reveal" data-delay="1">
+      <span>Schools</span><span>Universities</span><span>Hospitals</span><span>Care homes</span><span>Hotel chains</span><span>Offices</span><span>Retail</span><span>Block properties</span><span>Factories</span><span>Engineering &amp; plant</span><span>Food &amp; beverage</span><span>Pharmaceutical</span>
+    </div>
+  </div>
+</section>
+<section class="section">
+  <div class="container">
+    <div class="cta-band reveal">
+      <span class="eyebrow">Next step</span>
+      <h2 style="margin-top:14px">Discuss your next project with us.</h2>
+      <p>Tell us about your premises and we'll arrange a site survey and a clear, measured quotation.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="contact.html">Request a quote <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-ghost" href="#" data-phone-link>Call <span data-phone></span></a>
+      </div>
+    </div>
+  </div>
+</section>
 </main>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <a class="footer-logo" href="index.html" aria-label="Eden Decorators Ltd, home"><img src="assets/eden-logo.png" alt="Eden Decorators Ltd" width="295" height="139"></a>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="about.html">About</a><a href="industrial.html">Industrial</a><a href="commercial.html">Commercial</a><a href="contact.html">Contact</a>
+      <a href="#" data-phone></a>
+    </nav>
+    <div class="footer-legal">Eden Decorators Ltd · <span data-address></span>, Northern Ireland<br>&copy; <span data-year></span> Eden Decorators Ltd. All rights reserved.</div>
+  </div>
+</footer>
 <script src="js/main.js"></script>
-<script src="js/vendor/three.min.js"></script>
-<script src="js/hub.js"></script>
 </body>
 </html>

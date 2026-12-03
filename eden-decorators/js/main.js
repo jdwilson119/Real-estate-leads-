@@ -99,6 +99,86 @@ window.EDEN_CONFIG = {
   // Coming back via the back button: drop the veil
   window.addEventListener("pageshow", () => veil.classList.remove("on"));
 
+  /* ---- Home banner: changes slide every 5 seconds ---- */
+  const banner = document.querySelector(".banner");
+  if (banner) {
+    const SLIDE_MS = 5000;
+    const slides = [...banner.querySelectorAll(".slide")];
+    const tabs = [...banner.querySelectorAll(".banner-tab")];
+    const pauseBtn = banner.querySelector("[data-pause]");
+    banner.style.setProperty("--slide-ms", SLIDE_MS + "ms");
+    let current = 0, timer = null, userPaused = false, hoverPaused = false;
+
+    // Use the real photo for a slide if it exists in assets/banner/, otherwise keep the designed background
+    slides.forEach((sl) => {
+      const src = sl.dataset.bg;
+      if (!src) return;
+      const img = new Image();
+      img.onload = () => {
+        const m = sl.querySelector(".slide-media");
+        m.style.backgroundImage = `url("${src}")`;
+        m.classList.add("has-photo");
+      };
+      img.src = src;
+    });
+
+    function show(i) {
+      current = (i + slides.length) % slides.length;
+      slides.forEach((sl, k) => {
+        const on = k === current;
+        sl.classList.toggle("is-active", on);
+        sl.setAttribute("aria-hidden", on ? "false" : "true");
+        sl.querySelectorAll("a, button").forEach((el) => (on ? el.removeAttribute("tabindex") : el.setAttribute("tabindex", "-1")));
+      });
+      // restart the progress bar on the active tab
+      banner.classList.add("is-resetting");
+      tabs.forEach((t, k) => {
+        t.classList.toggle("is-active", k === current);
+        t.classList.toggle("is-done", k < current);
+        t.setAttribute("aria-current", k === current ? "true" : "false");
+      });
+      void banner.offsetWidth;
+      banner.classList.remove("is-resetting");
+      schedule();
+    }
+    function schedule() {
+      clearTimeout(timer);
+      if (userPaused || hoverPaused || document.hidden) return;
+      timer = setTimeout(() => show(current + 1), SLIDE_MS);
+    }
+    function setPaused(p) {
+      banner.classList.toggle("is-paused", p);
+      if (p) clearTimeout(timer);
+      else show(current); // resume from the start of this slide
+    }
+
+    tabs.forEach((t) => t.addEventListener("click", () => show(+t.dataset.go)));
+    banner.querySelector("[data-prev]").addEventListener("click", () => show(current - 1));
+    banner.querySelector("[data-next]").addEventListener("click", () => show(current + 1));
+    pauseBtn.addEventListener("click", () => {
+      userPaused = !userPaused;
+      pauseBtn.setAttribute("aria-label", userPaused ? "Play slideshow" : "Pause slideshow");
+      setPaused(userPaused);
+    });
+    // pause while the visitor is reading or using the banner
+    banner.addEventListener("mouseenter", () => { hoverPaused = true; if (!userPaused) setPaused(true); });
+    banner.addEventListener("mouseleave", () => { hoverPaused = false; if (!userPaused) setPaused(false); });
+    banner.addEventListener("focusin", () => { hoverPaused = true; if (!userPaused) setPaused(true); });
+    banner.addEventListener("focusout", (e) => { if (!banner.contains(e.relatedTarget)) { hoverPaused = false; if (!userPaused) setPaused(false); } });
+    document.addEventListener("visibilitychange", () => (document.hidden ? clearTimeout(timer) : schedule()));
+    // swipe on touch screens
+    let x0 = null;
+    banner.addEventListener("touchstart", (e) => (x0 = e.touches[0].clientX), { passive: true });
+    banner.addEventListener("touchend", (e) => {
+      if (x0 === null) return;
+      const dx = e.changedTouches[0].clientX - x0;
+      if (Math.abs(dx) > 50) show(current + (dx < 0 ? 1 : -1));
+      x0 = null;
+    });
+
+    show(0);
+  }
+
   /* ---- Enquiry form: opens the visitor's email app pre-filled ---- */
   const form = document.getElementById("enquiry-form");
   if (form) {
