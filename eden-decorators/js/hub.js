@@ -1,8 +1,7 @@
 /* ==========================================================================
    EDEN DECORATORS — 3D landing hub (three.js r128)
-   A paint roller at the centre, painting brush-stroke rings around itself,
-   with orbiting paint tins as "portals" to every page and a colour fan deck
-   opening and closing in the background.
+   A matte paint roller at the centre, fine orbit lines drawn around it,
+   and four paint tins as "portals" to every section of the site.
    ========================================================================== */
 (function () {
   "use strict";
@@ -32,10 +31,10 @@
   const BG = 0x03101c;
 
   const PORTALS = [
-    { href: "about.html", title: "About Us", sub: "Est. 1981 · Armagh", n: "01", color: BLUE },
-    { href: "industrial.html", title: "Industrial", sub: "Factories, plant & steel", n: "02", color: YELLOW },
-    { href: "commercial.html", title: "Commercial", sub: "Schools, offices, hospitals", n: "03", color: SKY },
-    { href: "contact.html", title: "Get a Quote", sub: "Call 028 3751 0816", n: "04", color: YELLOW },
+    { href: "about.html", title: "About Us", sub: "Established 1981", n: "01", color: BLUE },
+    { href: "industrial.html", title: "Industrial", sub: "Protective coatings", n: "02", color: YELLOW },
+    { href: "commercial.html", title: "Commercial", sub: "Education, healthcare, offices", n: "03", color: SKY },
+    { href: "contact.html", title: "Contact", sub: "028 3751 0816", n: "04", color: YELLOW },
   ];
 
   /* ---------- Renderer / scene / camera ---------- */
@@ -50,16 +49,13 @@
   const CAM_Z = 11;
   camera.position.set(0, 0.6, CAM_Z);
 
-  scene.add(new THREE.AmbientLight(0xffffff, 0.35));
-  const keyLight = new THREE.DirectionalLight(0xffffff, 0.9);
+  scene.add(new THREE.HemisphereLight(0xdfeaf5, 0x061827, 0.55));
+  const keyLight = new THREE.DirectionalLight(0xffffff, 1.0);
   keyLight.position.set(4, 6, 8);
   scene.add(keyLight);
-  const skyLight = new THREE.PointLight(SKY, 2.4, 30);
-  skyLight.position.set(-4, 2, 3);
-  scene.add(skyLight);
-  const yellowLight = new THREE.PointLight(YELLOW, 1.4, 30);
-  yellowLight.position.set(5, -2, 4);
-  scene.add(yellowLight);
+  const rimLight = new THREE.DirectionalLight(SKY, 0.5);
+  rimLight.position.set(-6, 2, -4);
+  scene.add(rimLight);
 
   /* ---------- Helpers ---------- */
   const hex = (n) => "#" + n.toString(16).padStart(6, "0");
@@ -107,19 +103,11 @@
     const g = c.getContext("2d");
     g.fillStyle = "#fff13a";
     g.fillRect(0, 0, W, H);
-    // sky-blue band (where the roller last dipped into another colour)
-    const band = g.createLinearGradient(0, 0, W, 0);
-    band.addColorStop(0.0, "rgba(57,178,225,0)");
-    band.addColorStop(0.08, "rgba(57,178,225,0.95)");
-    band.addColorStop(0.22, "rgba(28,137,196,0.95)");
-    band.addColorStop(0.3, "rgba(57,178,225,0)");
-    g.fillStyle = band;
-    g.fillRect(0, 0, W, H);
     // nap: thousands of tiny strokes running around the sleeve
     for (let i = 0; i < 9000; i++) {
       const x = rnd() * W, y = rnd() * H, l = 6 + rnd() * 18;
       const light = rnd() < 0.5;
-      g.strokeStyle = light ? `rgba(255,255,230,${0.12 + rnd() * 0.25})` : `rgba(160,130,0,${0.06 + rnd() * 0.14})`;
+      g.strokeStyle = light ? `rgba(255,255,230,${0.08 + rnd() * 0.15})` : `rgba(150,125,0,${0.05 + rnd() * 0.1})`;
       g.lineWidth = 1 + rnd() * 1.5;
       g.beginPath();
       g.moveTo(x, y);
@@ -136,7 +124,7 @@
   sleeveGeo.rotateZ(Math.PI / 2); // axis along x
   const sleeve = new THREE.Mesh(
     sleeveGeo,
-    new THREE.MeshStandardMaterial({ map: sleeveTex, bumpMap: sleeveTex, bumpScale: 0.025, roughness: 0.55, metalness: 0.05, emissive: 0x3a3500, emissiveIntensity: 0.35 })
+    new THREE.MeshStandardMaterial({ map: sleeveTex, bumpMap: sleeveTex, bumpScale: 0.02, roughness: 0.85, metalness: 0 })
   );
   roller.add(sleeve);
 
@@ -175,177 +163,40 @@
   roller.add(gripEnd);
   // grip ridges
   for (let i = 0; i < 5; i++) {
-    const r = new THREE.Mesh(new THREE.TorusGeometry(0.142 - i * 0.004, 0.012, 6, 32), new THREE.MeshStandardMaterial({ color: SKY, roughness: 0.4 }));
+    const r = new THREE.Mesh(new THREE.TorusGeometry(0.142 - i * 0.004, 0.012, 6, 32), new THREE.MeshStandardMaterial({ color: 0x0a3f70, roughness: 0.5 }));
     r.rotation.x = Math.PI / 2;
     r.position.y = -2.25 - i * 0.12;
     roller.add(r);
   }
 
-  const rollerGlow = sprite(yellowGlowTex, 5.5, 0.28);
-  roller.add(rollerGlow);
-
-  // Paint drips falling from the bottom of the sleeve
-  const drips = [];
-  const dripGeo = new THREE.SphereGeometry(0.06, 12, 10);
-  const dripMats = [YELLOW, YELLOW, YELLOW_SOFT, SKY].map(
-    (c) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.2, metalness: 0.1, emissive: c, emissiveIntensity: 0.25, transparent: true })
-  );
-  function resetDrip(d, initial) {
-    d.mesh.position.set((Math.random() - 0.5) * (SLEEVE_L - 0.3), -SLEEVE_R + 0.02, (Math.random() - 0.5) * 0.2);
-    d.v = 0;
-    d.hang = 0.4 + Math.random() * 1.8; // seconds clinging before it lets go
-    d.grow = 0;
-    if (initial) d.hang = Math.random() * 3;
-  }
-  for (let i = 0; i < (window.innerWidth < 700 ? 8 : 14); i++) {
-    const m = new THREE.Mesh(dripGeo, dripMats[i % dripMats.length]);
-    roller.add(m);
-    const d = { mesh: m };
-    resetDrip(d, true);
-    drips.push(d);
-  }
-
-  /* ---------- Brush-stroke rings, painted on and off around the roller ---------- */
-  function strokeTexture(rgb) {
-    const W = 2048, H = 128, c = document.createElement("canvas");
-    c.width = W;
-    c.height = H;
-    const g = c.getContext("2d");
-    // ragged-edged stroke body
-    g.fillStyle = `rgb(${rgb})`;
-    g.beginPath();
-    g.moveTo(0, 22);
-    for (let x = 0; x <= W; x += 16) g.lineTo(x, 14 + rnd() * 16);
-    for (let x = W; x >= 0; x -= 16) g.lineTo(x, H - 14 - rnd() * 16);
-    g.closePath();
-    g.fill();
-    // bristle streaks along the stroke
-    for (let i = 0; i < 260; i++) {
-      const y = 12 + rnd() * (H - 24);
-      const x = rnd() * W, l = 80 + rnd() * 500;
-      g.strokeStyle = rnd() < 0.5 ? "rgba(255,255,255,0.22)" : "rgba(0,20,40,0.18)";
-      g.lineWidth = 1 + rnd() * 2;
-      g.beginPath();
-      g.moveTo(x, y);
-      g.lineTo(x + l, y + (rnd() - 0.5) * 4);
-      g.stroke();
-    }
-    // dry-brush gaps
-    g.globalCompositeOperation = "destination-out";
-    for (let i = 0; i < 90; i++) {
-      const y = rnd() < 0.5 ? 10 + rnd() * 18 : H - 28 + rnd() * 18;
-      g.fillRect(rnd() * W, y, 20 + rnd() * 160, 1 + rnd() * 3);
-    }
-    const t = new THREE.CanvasTexture(c);
-    t.anisotropy = renderer.capabilities.getMaxAnisotropy();
-    return t;
-  }
-
-  function strokeRing(radius, width, rgb, opacity) {
-    // A flat ring whose u runs around the circle so the stroke texture follows it
-    const seg = 220;
-    const geo = new THREE.BufferGeometry();
-    const pos = [], uv = [], idx = [];
+  /* ---------- Fine orbit lines, drawn on and off around the roller ---------- */
+  function lineRing(radius, color, opacity) {
+    const seg = 240, pts = [];
     for (let i = 0; i <= seg; i++) {
       const a = (i / seg) * Math.PI * 2;
-      const ca = Math.cos(a), sa = Math.sin(a);
-      pos.push(ca * (radius - width / 2), 0, sa * (radius - width / 2));
-      pos.push(ca * (radius + width / 2), 0, sa * (radius + width / 2));
-      uv.push(i / seg, 0, i / seg, 1);
+      pts.push(new THREE.Vector3(Math.cos(a) * radius, 0, Math.sin(a) * radius));
     }
-    for (let i = 0; i < seg; i++) {
-      const a = i * 2;
-      idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2);
-    }
-    geo.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
-    geo.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2));
-    geo.setIndex(idx);
-    const mat = new THREE.MeshBasicMaterial({ map: strokeTexture(rgb), transparent: true, opacity, side: THREE.DoubleSide, depthWrite: false });
-    const mesh = new THREE.Mesh(geo, mat);
-    mesh.userData.total = idx.length;
-    mesh.userData.seg = seg;
-    return mesh;
+    const line = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color, transparent: true, opacity }));
+    line.userData = { seg, base: opacity, radius };
+    return line;
   }
-
-  const strokeA = strokeRing(2.75, 0.42, "255,241,58", 0.9);
-  strokeA.rotation.x = 0.18;
-  hub.add(strokeA);
-  const strokeB = strokeRing(3.35, 0.3, "57,178,225", 0.75);
-  strokeB.rotation.x = -0.35;
-  strokeB.rotation.z = 0.28;
-  hub.add(strokeB);
-  const strokeC = strokeRing(2.2, 0.16, "155,215,240", 0.4);
-  strokeC.rotation.x = 1.1;
-  strokeC.rotation.y = 0.5;
-  hub.add(strokeC);
+  const ringA = lineRing(2.75, YELLOW, 0.75);
+  ringA.rotation.x = 0.18;
+  hub.add(ringA);
+  const ringB = lineRing(3.35, SKY, 0.45);
+  ringB.rotation.x = -0.35;
+  ringB.rotation.z = 0.28;
+  hub.add(ringB);
+  const ringC = lineRing(4.0, 0x8fb3cf, 0.18); // static orbit the tins sit on
+  hub.add(ringC);
   const strokes = [
-    { mesh: strokeA, speed: 0.13, offset: 0, dir: 1 },
-    { mesh: strokeB, speed: 0.09, offset: 0.45, dir: -1 },
-    { mesh: strokeC, speed: 0.17, offset: 0.2, dir: 1 },
+    { mesh: ringA, speed: 0.08, offset: 0, dir: 1 },
+    { mesh: ringB, speed: 0.06, offset: 0.5, dir: -1 },
   ];
-  // glint at the wet leading edge of each stroke
-  strokes.forEach((s, i) => {
-    s.tip = sprite(i === 1 ? skyGlowTex : yellowGlowTex, 0.55, 0.9);
+  strokes.forEach((s) => {
+    s.tip = new THREE.Mesh(new THREE.SphereGeometry(0.035, 12, 8), new THREE.MeshBasicMaterial({ color: s.mesh.material.color }));
     s.mesh.add(s.tip);
-    s.radius = [2.75, 3.35, 2.2][i];
   });
-
-  /* ---------- Colour fan deck in the background ---------- */
-  const fan = new THREE.Group();
-  scene.add(fan);
-  const FAN_Z = -6;
-  const CARD_W = 1.35, CARD_H = 6.2;
-  const FAN_SETS = [
-    ["#e9f6fc", "#9bd7f0", "#39b2e1"],
-    ["#cfe7f5", "#5aa9d8", "#1c89c4"],
-    ["#d5e3f0", "#6f9fcc", "#2d75b1"],
-    ["#c7d9ea", "#3f7fb8", "#0058a0"],
-    ["#fffbe0", "#fff696", "#fff13a"],
-    ["#f6f3ec", "#e3dccd", "#b9ad94"],
-    ["#eef1f3", "#c6ced4", "#8c98a2"],
-    ["#fff7d6", "#ffe27a", "#f2c200"],
-    ["#e4f4f1", "#9fd8cc", "#4bb3a0"],
-  ];
-  const fanCards = [];
-  FAN_SETS.forEach((set, i) => {
-    const c = document.createElement("canvas");
-    c.width = 256;
-    c.height = 1152;
-    const g = c.getContext("2d");
-    g.fillStyle = "#0a1f33";
-    g.beginPath();
-    g.roundRect ? g.roundRect(0, 0, 256, 1152, 18) : g.rect(0, 0, 256, 1152);
-    g.fill();
-    set.forEach((col, k) => {
-      g.fillStyle = col;
-      g.fillRect(14, 14 + k * 300, 228, 284);
-      g.fillStyle = k === 2 && i < 4 ? "rgba(255,255,255,0.85)" : "rgba(3,16,28,0.55)";
-      g.font = "600 22px Inter, Arial, sans-serif";
-      g.fillText("EDEN " + String(i + 1).padStart(2, "0") + "-" + (k + 1), 28, 14 + k * 300 + 262);
-    });
-    g.font = "700 30px Unbounded, Arial, sans-serif";
-    g.fillStyle = "#fff13a";
-    g.fillText("EDEN", 28, 1060);
-    g.fillStyle = "#8197aa";
-    g.font = "500 18px Inter, Arial, sans-serif";
-    g.fillText("Est. 1981 · Armagh", 28, 1100);
-    const tex = new THREE.CanvasTexture(c);
-    tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
-    const pivot = new THREE.Group();
-    pivot.position.set(0, -4.2, FAN_Z + i * 0.012);
-    const card = new THREE.Mesh(
-      new THREE.PlaneGeometry(CARD_W, CARD_H),
-      new THREE.MeshBasicMaterial({ map: tex, transparent: true, opacity: 0.55, depthWrite: false })
-    );
-    card.position.y = CARD_H / 2 - 0.35;
-    pivot.add(card);
-    // rivet
-    fan.add(pivot);
-    fanCards.push({ pivot, card, k: i / (FAN_SETS.length - 1) - 0.5 });
-  });
-  const rivet = new THREE.Mesh(new THREE.CircleGeometry(0.16, 24), new THREE.MeshBasicMaterial({ color: 0xcfd8e0, transparent: true, opacity: 0.6 }));
-  rivet.position.set(0, -4.2, FAN_Z + 0.2);
-  fan.add(rivet);
 
   /* ---------- Portal nodes: paint tins ---------- */
   const ORBIT_R = 4.0;
@@ -367,7 +218,7 @@
     g.fillStyle = hex(p.color);
     g.fillRect(0, 50, 512, 18);
     g.fillRect(0, 192, 512, 18);
-    g.font = "700 64px Unbounded, Arial, sans-serif";
+    g.font = "800 60px Manrope, Arial, sans-serif";
     g.textBaseline = "middle";
     g.fillStyle = hex(p.color);
     g.fillText(p.n, 26, 132);
@@ -413,7 +264,7 @@
       tin.add(rim);
     });
     // open tin: wet paint surface
-    const paintMat = new THREE.MeshStandardMaterial({ color: p.color, roughness: 0.15, metalness: 0.1, emissive: p.color, emissiveIntensity: 0.35 });
+    const paintMat = new THREE.MeshStandardMaterial({ color: p.color, roughness: 0.3, metalness: 0, emissive: p.color, emissiveIntensity: 0.05 });
     const paint = new THREE.Mesh(paintGeo, paintMat);
     paint.rotation.x = -Math.PI / 2;
     paint.position.y = 0.24;
@@ -431,10 +282,8 @@
     handle.rotation.y = Math.PI / 2;
     handle.rotation.z = 0;
     tin.add(handle);
-    tin.rotation.z = 0.18;
+    tin.rotation.z = 0.1;
 
-    const glow = sprite(p.color === YELLOW ? yellowGlowTex : skyGlowTex, 1.8, 0.4);
-    g.add(glow);
 
     // Invisible, larger hit area for easier clicking
     const hit = new THREE.Mesh(new THREE.SphereGeometry(0.8, 8, 8), new THREE.MeshBasicMaterial({ visible: false }));
@@ -447,13 +296,10 @@
     const curve = new THREE.QuadraticBezierCurve3(new THREE.Vector3(0, 0.3, 0), mid, pos.clone());
     const beam = new THREE.Line(
       new THREE.BufferGeometry().setFromPoints(curve.getPoints(48)),
-      new THREE.LineBasicMaterial({ color: p.color, transparent: true, opacity: 0.3 })
+      new THREE.LineBasicMaterial({ color: 0x8fb3cf, transparent: true, opacity: 0.18 })
     );
     hub.add(beam);
 
-    // A droplet travelling along the trail
-    const pulse = sprite(p.color === YELLOW ? yellowGlowTex : skyGlowTex, 0.45, 0.9);
-    hub.add(pulse);
 
     // HTML label
     const a = document.createElement("a");
@@ -472,7 +318,7 @@
       flyTo(i);
     });
 
-    nodes.push({ group: g, tin, paint, glow, hit, beam, pulse, curve, label: a, pos, phase: Math.random() * 10, hover: 0, href: p.href, color: p.color });
+    nodes.push({ group: g, tin, paint, hit, beam, curve, label: a, pos, phase: Math.random() * 10, hover: 0, href: p.href, color: p.color });
   });
 
   /* ---------- Spray mist (airless spraying) ---------- */
@@ -497,23 +343,21 @@
     geo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
     geo.setAttribute("color", new THREE.BufferAttribute(cols, 3));
     const mat = new THREE.PointsMaterial({
-      size, vertexColors: true, transparent: true, opacity: 0.85,
-      blending: THREE.AdditiveBlending, depthWrite: false, sizeAttenuation: true,
+      size, vertexColors: true, transparent: true, opacity: 0.45,
+      depthWrite: false, sizeAttenuation: true,
       map: skyGlowTex,
     });
     return new THREE.Points(geo, mat);
   }
   const isSmall = window.innerWidth < 700;
-  const mist = particleField(isSmall ? 900 : 1800, 5, 22, 0.12, [SKY, YELLOW]);
+  const mist = particleField(isSmall ? 250 : 500, 6, 22, 0.07, [0x8fb3cf, SKY]);
   scene.add(mist);
-  const halo = particleField(isSmall ? 300 : 550, 2.3, 3.4, 0.06, [YELLOW_SOFT, SKY]);
-  hub.add(halo);
 
   // Floor grid for depth
   const grid = new THREE.GridHelper(80, 80, MID, 0x0b2c47);
   grid.position.y = -4.4;
   grid.material.transparent = true;
-  grid.material.opacity = 0.25;
+  grid.material.opacity = 0.18;
   scene.add(grid);
 
   /* ---------- Interaction ---------- */
@@ -606,8 +450,6 @@
     // Shift the scene away from the headline: right on wide screens, down on tall ones
     if (aspect >= 1.2) camera.setViewOffset(w, h, -w * 0.17, 0, w, h);
     else camera.setViewOffset(w, h, 0, -h * 0.13, w, h);
-    const fanOpacity = aspect < 0.8 ? 0.3 : 0.55;
-    fanCards.forEach((f) => (f.card.material.opacity = fanOpacity));
     camera.updateProjectionMatrix();
     nodes.forEach((n) => (n.lw = 0));
   }
@@ -628,7 +470,7 @@
     if (!dragging) {
       rot.vy *= 0.94;
       rot.vx *= 0.9;
-      rot.y += rot.vy + (hovered < 0 ? 0.0018 * speed : 0.0004);
+      rot.y += rot.vy + (hovered < 0 ? 0.0011 * speed : 0.0003);
       rot.x += (0.12 - rot.x) * 0.02;
     }
     hub.rotation.y = rot.y;
@@ -649,51 +491,26 @@
       camera.lookAt(0, 0, 0);
     }
 
-    // roller: bob, sway and roll
-    roller.position.y = 0.55 + Math.sin(t * 1.1) * 0.12;
-    roller.rotation.z = Math.sin(t * 0.7) * 0.08;
-    roller.rotation.y = Math.sin(t * 0.35) * 0.35 - rot.y * 0; // stays roughly facing out
-    sleeve.rotation.x -= dt * 1.6 * speed;
-    rollerGlow.material.opacity = 0.22 + Math.sin(t * 2) * 0.05;
+    // roller: slow, steady roll
+    roller.position.y = 0.55 + Math.sin(t * 0.8) * 0.05;
+    roller.rotation.y = Math.sin(t * 0.25) * 0.25;
+    sleeve.rotation.x -= dt * 0.9 * speed;
 
-    // drips cling, swell, then fall
-    drips.forEach((d) => {
-      if (d.hang > 0) {
-        d.hang -= dt * speed;
-        d.grow = Math.min(1, d.grow + dt * 0.8);
-        const s = 0.4 + d.grow * 0.8;
-        d.mesh.scale.set(s, s * (1 + d.grow * 0.8), s);
-        d.mesh.material.opacity = 1;
-      } else {
-        d.v += 6 * dt * speed;
-        d.mesh.position.y -= d.v * dt;
-        d.mesh.scale.y = 1.2 + Math.min(1.2, d.v * 0.2);
-        if (d.mesh.position.y < -3.4) d.mesh.material.opacity = Math.max(0, 1 + (d.mesh.position.y + 3.4) / 1.4);
-        if (d.mesh.position.y < -5) resetDrip(d, false);
-      }
-    });
-
-    // brush strokes: paint on, hold, wipe off, repeat
+    // orbit lines draw on, hold, fade, repeat
     strokes.forEach((s) => {
-      const cyc = (t * s.speed + s.offset) % 1.4; // 0..1 paint on, 1..1.2 hold, 1.2..1.4 fade
+      const u = s.mesh.userData;
+      const cyc = (t * s.speed + s.offset) % 1.4;
       const prog = Math.min(1, cyc);
-      const segs = Math.max(1, Math.floor(prog * s.mesh.userData.seg));
-      s.mesh.geometry.setDrawRange(0, segs * 6);
-      const base = s === strokes[0] ? 0.9 : s === strokes[1] ? 0.75 : 0.4;
-      s.mesh.material.opacity = cyc > 1.2 ? base * (1 - (cyc - 1.2) / 0.2) : base;
-      const a = (segs / s.mesh.userData.seg) * Math.PI * 2;
-      s.tip.position.set(Math.cos(a) * s.radius, 0.02, Math.sin(a) * s.radius);
-      s.tip.material.opacity = cyc < 1 ? 0.9 : 0;
-      s.mesh.rotation.y = s.dir * t * 0.05;
+      const n = Math.max(2, Math.floor(prog * u.seg) + 1);
+      s.mesh.geometry.setDrawRange(0, n);
+      s.mesh.material.opacity = cyc > 1.2 ? u.base * (1 - (cyc - 1.2) / 0.2) : u.base;
+      const a = ((n - 1) / u.seg) * Math.PI * 2;
+      s.tip.position.set(Math.cos(a) * u.radius, 0, Math.sin(a) * u.radius);
+      s.tip.visible = cyc < 1;
+      s.mesh.rotation.y = s.dir * t * 0.03;
     });
 
-    halo.rotation.y = -t * 0.04;
     mist.rotation.y = t * 0.008;
-
-    // fan deck breathes open and closed, always facing the viewer
-    fan.quaternion.copy(camera.quaternion);
-    const spread = 1.5 + Math.sin(t * 0.35) * 0.45;
-    fanCards.forEach((f) => (f.pivot.rotation.z = -f.k * spread));
 
     if (!dragging && !flying && pointer.x > -5) {
       const i = pick();
@@ -704,17 +521,12 @@
     nodes.forEach((n, i) => {
       const target = i === hovered ? 1 : 0;
       n.hover += (target - n.hover) * 0.12;
-      n.group.position.y = n.pos.y + Math.sin(t * 1.2 + n.phase) * 0.12;
-      n.tin.rotation.y = t * 0.6 + n.phase;
-      n.tin.rotation.x = Math.sin(t * 0.8 + n.phase) * 0.15 + 0.25;
-      n.group.scale.setScalar(1 + n.hover * 0.4);
-      n.paint.material.emissiveIntensity = 0.35 + n.hover * 0.6;
-      n.glow.material.opacity = 0.35 + n.hover * 0.5;
-      n.beam.material.opacity = 0.22 + n.hover * 0.6;
-
-      const pk = (t * 0.4 + i * 0.25) % 1;
-      n.curve.getPoint(pk, n.pulse.position);
-      n.pulse.material.opacity = Math.sin(pk * Math.PI) * 0.9;
+      n.group.position.y = n.pos.y + Math.sin(t * 0.8 + n.phase) * 0.05;
+      n.tin.rotation.y = t * 0.3 + n.phase;
+      n.tin.rotation.x = 0.28;
+      n.group.scale.setScalar(1 + n.hover * 0.2);
+      n.paint.material.emissiveIntensity = 0.05 + n.hover * 0.3;
+      n.beam.material.opacity = 0.18 + n.hover * 0.5;
 
       n.group.getWorldPosition(tmp);
       const depth = tmp.clone().applyMatrix4(camera.matrixWorldInverse).z;

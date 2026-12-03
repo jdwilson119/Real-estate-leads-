@@ -78,21 +78,6 @@ window.EDEN_CONFIG = {
     reveals.forEach((el) => el.classList.add("in"));
   }
 
-  /* ---- Card spotlight + subtle 3D tilt ---- */
-  document.querySelectorAll(".card").forEach((card) => {
-    card.addEventListener("pointermove", (e) => {
-      const r = card.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width;
-      const y = (e.clientY - r.top) / r.height;
-      card.style.setProperty("--mx", x * 100 + "%");
-      card.style.setProperty("--my", y * 100 + "%");
-      if (!reduceMotion && e.pointerType === "mouse") {
-        card.style.transform = `perspective(900px) rotateX(${(0.5 - y) * 6}deg) rotateY(${(x - 0.5) * 8}deg) translateY(-3px)`;
-      }
-    });
-    card.addEventListener("pointerleave", () => (card.style.transform = ""));
-  });
-
   /* ---- Page transition veil ---- */
   const veil = document.createElement("div");
   veil.className = "veil";
@@ -113,80 +98,6 @@ window.EDEN_CONFIG = {
   });
   // Coming back via the back button: drop the veil
   window.addEventListener("pageshow", () => veil.classList.remove("on"));
-
-  /* ---- Ambient particle network (sub pages) ---- */
-  const bg = document.getElementById("bg-canvas");
-  if (bg) {
-    const ctx = bg.getContext("2d");
-    let w, h, dpr, pts;
-    const mouse = { x: -9999, y: -9999 };
-    function resize() {
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      w = bg.clientWidth;
-      h = bg.clientHeight;
-      bg.width = w * dpr;
-      bg.height = h * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const count = Math.round(Math.min(90, (w * h) / 16000));
-      pts = Array.from({ length: count }, () => ({
-        x: Math.random() * w,
-        y: Math.random() * h,
-        vx: (Math.random() - 0.5) * 0.25,
-        vy: (Math.random() - 0.5) * 0.25,
-        r: Math.random() * 1.6 + 0.4,
-        gold: Math.random() < 0.18,
-      }));
-    }
-    resize();
-    window.addEventListener("resize", resize);
-    window.addEventListener("pointermove", (e) => {
-      mouse.x = e.clientX;
-      mouse.y = e.clientY;
-    });
-
-    function frame() {
-      ctx.clearRect(0, 0, w, h);
-      const link = 130;
-      for (let i = 0; i < pts.length; i++) {
-        const p = pts[i];
-        if (!reduceMotion) {
-          p.x += p.vx;
-          p.y += p.vy;
-          // gentle attraction to cursor
-          const dx = mouse.x - p.x, dy = mouse.y - p.y;
-          const d2 = dx * dx + dy * dy;
-          if (d2 < 200 * 200) {
-            p.x += dx * 0.0025;
-            p.y += dy * 0.0025;
-          }
-        }
-        if (p.x < -20) p.x = w + 20;
-        if (p.x > w + 20) p.x = -20;
-        if (p.y < -20) p.y = h + 20;
-        if (p.y > h + 20) p.y = -20;
-
-        for (let j = i + 1; j < pts.length; j++) {
-          const q = pts[j];
-          const dx = p.x - q.x, dy = p.y - q.y;
-          const d = Math.sqrt(dx * dx + dy * dy);
-          if (d < link) {
-            ctx.strokeStyle = `rgba(57,178,225,${(1 - d / link) * 0.22})`;
-            ctx.lineWidth = 1;
-            ctx.beginPath();
-            ctx.moveTo(p.x, p.y);
-            ctx.lineTo(q.x, q.y);
-            ctx.stroke();
-          }
-        }
-        ctx.fillStyle = p.gold ? "rgba(255,241,58,0.9)" : "rgba(57,178,225,0.8)";
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fill();
-      }
-      requestAnimationFrame(frame);
-    }
-    frame();
-  }
 
   /* ---- Enquiry form: opens the visitor's email app pre-filled ---- */
   const form = document.getElementById("enquiry-form");

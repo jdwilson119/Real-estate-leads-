@@ -12,32 +12,31 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<canvas id="bg-canvas" aria-hidden="true"></canvas>
-<div class="bg-vignette" aria-hidden="true"></div>
+<div class="bg-grid" aria-hidden="true"></div>
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
-  <a class="brand" href="index.html" aria-label="Eden Decorators — home"><img class="brand-mark" src="assets/logo-mark.svg" alt="" width="40" height="40"><span>EDEN <b>DECORATORS</b><small class="brand-tag">| Painting Contractors · Armagh</small></span></a>
+  <a class="brand" href="index.html" aria-label="Eden Decorators — home"><img class="brand-mark" src="assets/logo-mark.svg" alt="" width="40" height="40"><span class="brand-text"><span class="brand-name">EDEN DECORATORS <b>LTD</b></span><small class="brand-tag">Painting Contractors · Est. 1981</small></span></a>
   <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav"><span></span></button>
   <nav class="nav" id="site-nav" aria-label="Main">
-    <a href="index.html">Home</a><a href="about.html">About</a><a href="industrial.html">Industrial</a><a href="commercial.html">Commercial</a><a href="contact.html" class="nav-cta" aria-current="page">Get a Quote</a>
+    <a href="index.html">Home</a><a href="about.html">About</a><a href="industrial.html">Industrial</a><a href="commercial.html">Commercial</a><a href="contact.html" class="nav-cta" aria-current="page">Contact Us</a>
   </nav>
 </header>
 <main id="main">
 <section class="page-hero">
   <div class="container">
-    <span class="eyebrow reveal">Get a quote</span>
-    <h1 class="reveal" data-delay="1">Let's get your building <span class="grad">looking its best.</span></h1>
-    <p class="lede reveal" data-delay="2">Tell us about your premises and the work you have in mind. We'll arrange a site survey and a clear, measured quote.</p>
+    <span class="eyebrow reveal">Request a quote</span>
+    <h1 class="reveal" data-delay="1">Contact Eden Decorators.</h1>
+    <p class="lede reveal" data-delay="2">Tell us about your premises and the work required. We will arrange a site survey and provide a measured, itemised quotation.</p>
   </div>
 </section>
-<section class="section" style="padding-top:0">
+<section class="section">
   <div class="container split" style="align-items:start">
     <div class="reveal">
-      <span class="eyebrow">Call us</span><br>
+      <span class="eyebrow">Telephone</span><br>
       <a class="big-phone" href="#" data-phone-link><span data-phone></span></a>
       <div class="contact-cards" style="margin-top:30px">
         <a class="contact-card" href="#" data-phone-link><div class="icon yellow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></div><div><small>Phone</small><b data-phone></b></div><span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
@@ -74,12 +73,12 @@
 </main>
 <footer class="site-footer">
   <div class="container footer-inner">
-    <a class="brand" href="index.html" aria-label="Eden Decorators — home"><img class="brand-mark" src="assets/logo-mark.svg" alt="" width="40" height="40"><span>EDEN <b>DECORATORS</b><small class="brand-tag">| Painting Contractors · Armagh</small></span></a>
+    <a class="brand" href="index.html" aria-label="Eden Decorators — home"><img class="brand-mark" src="assets/logo-mark.svg" alt="" width="40" height="40"><span class="brand-text"><span class="brand-name">EDEN DECORATORS <b>LTD</b></span><small class="brand-tag">Painting Contractors · Est. 1981</small></span></a>
     <nav class="footer-links" aria-label="Footer">
-      <a href="about.html">About</a><a href="industrial.html">Industrial</a><a href="commercial.html">Commercial</a><a href="contact.html">Get a Quote</a>
+      <a href="about.html">About</a><a href="industrial.html">Industrial</a><a href="commercial.html">Commercial</a><a href="contact.html">Contact</a>
       <a href="#" data-phone></a>
     </nav>
-    <div><span class="motto">Est. 1981 · <span data-address></span></span><br>&copy; <span data-year></span> Eden Decorators Ltd. All rights reserved.</div>
+    <div class="footer-legal">Eden Decorators Ltd · <span data-address></span>, Northern Ireland<br>&copy; <span data-year></span> Eden Decorators Ltd. All rights reserved.</div>
   </div>
 </footer>
 <script src="js/main.js"></script>
