@@ -8,6 +8,10 @@ window.OMNI_CONFIG = {
   phone: "+44 0000 000000",
   // Phone number in international format with no spaces, used for tel: links
   phoneHref: "+440000000000",
+  // WhatsApp number: country code + number, digits only (no +, spaces or leading 0), e.g. 447700900123
+  whatsapp: "440000000000",
+  // Message pre-filled when someone taps a WhatsApp button
+  whatsappMessage: "Hi Omni Tempus, I'd like to find out how you could save my business time.",
 };
 
 (function () {
@@ -28,6 +32,8 @@ window.OMNI_CONFIG = {
   });
   document.querySelectorAll("[data-phone-link]").forEach((el) => (el.href = "tel:" + cfg.phoneHref));
   document.querySelectorAll("[data-year]").forEach((el) => (el.textContent = new Date().getFullYear()));
+  const waUrl = "https://wa.me/" + String(cfg.whatsapp).replace(/\D/g, "") + "?text=" + encodeURIComponent(cfg.whatsappMessage || "");
+  document.querySelectorAll("[data-whatsapp]").forEach((el) => (el.href = waUrl));
 
   /* ---- Header state ---- */
   const header = document.querySelector(".site-header");
