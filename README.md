@@ -18,5 +18,5 @@ Static website for Omni Tempus (AI automation agency): black, red and gold, with
 There's no build step. Open `index.html` or upload the folder to any static host (Netlify, Vercel, GitHub Pages, cPanel, etc.).
 
 ## Client guide (PDF)
-`brochure/Omni-Tempus-Client-Guide.pdf` is a 6-page guide to send clients before sales calls (The Reason, The Plan, The Action, The Results, Before our call).
+`brochure/Omni-Tempus-Client-Guide.pdf` is a 7-page guide to send clients before sales calls (The Reason, The Plan, The Action, The Results, Pricing, Before our call).
 To change it, edit `brochure/build_guide.py` (text and the CONTACT details at the top) or `brochure/guide.css` (styling), then run `python3 brochure/build_guide.py` (needs Node with Playwright).

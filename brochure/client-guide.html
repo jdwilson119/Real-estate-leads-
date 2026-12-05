@@ -173,6 +173,28 @@ strong { color: var(--text); font-weight: 600; }
 .seal-sign { display: flex; align-items: center; gap: 3mm; margin-top: 4.5mm; padding-top: 4mm; border-top: 1px solid var(--line); font-family: var(--roman); color: var(--gold); letter-spacing: .1em; font-size: 9.5pt; line-height: 1.3; }
 .seal-sign svg { width: 12mm; height: 12mm; }
 .seal-sign small { color: var(--muted); font-family: var(--body); letter-spacing: .06em; font-size: 8pt; }
+
+/* pricing */
+.tier { font-family: var(--body); font-weight: 600; font-size: 7.5pt; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); margin: 0 0 2.5mm; }
+.price-row { display: grid; gap: 3.5mm; margin-bottom: 5.5mm; }
+.price-row.two-up { grid-template-columns: 1fr 1fr; }
+.price-row.three-up { grid-template-columns: repeat(3, 1fr); }
+.price-card { padding: 4.5mm 5mm; border-radius: 3mm; border: 1px solid var(--line-strong); background: var(--panel); display: flex; flex-direction: column; }
+.price-card h3 { font-size: 10.5pt; }
+.price { display: flex; align-items: baseline; gap: 2mm; margin: 2mm 0 1.8mm; }
+.price b { font-family: var(--display); font-weight: 600; font-size: 19pt; line-height: 1; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.price small { color: var(--muted); font-size: 8pt; }
+.price-card p { color: var(--muted); font-size: 8.8pt; line-height: 1.45; }
+.price-card .ticks { margin-top: 2.5mm; gap: 1.4mm; }
+.price-card .ticks li { font-size: 8.2pt; padding-left: 4.5mm; }
+.price-card .ticks li::before { width: 1.8mm; height: 1.8mm; top: 1.5mm; }
+.gold-card { border-color: rgba(201,162,74,.45); background: radial-gradient(ellipse 80% 100% at 100% 0%, rgba(201,162,74,.12), transparent 60%), var(--panel); }
+.gold-card .price b { color: var(--gold-soft); }
+.red-card { border-color: rgba(227,18,27,.45); background: radial-gradient(ellipse 80% 100% at 100% 0%, rgba(227,18,27,.18), transparent 60%), var(--panel); }
+.small-print { margin-top: auto; margin-bottom: 9mm; display: grid; grid-template-columns: repeat(3, 1fr); gap: 5mm; padding-top: 4mm; border-top: 1px solid var(--line-strong); }
+.small-print div { color: var(--muted); font-size: 8.3pt; line-height: 1.45; }
+.small-print b { display: block; color: var(--gold); font-size: 7pt; letter-spacing: .18em; text-transform: uppercase; margin-bottom: 1.2mm; }
+.price .pre { margin-right: -0.5mm; }
 </style>
 </head>
 <body>
@@ -190,6 +212,7 @@ strong { color: var(--text); font-weight: 600; }
       <li><b>02</b><span>The Plan</span><small>How we work, start to finish</small></li>
       <li><b>03</b><span>The Action</span><small>What we actually build</small></li>
       <li><b>04</b><span>The Results</span><small>What changes, and how we measure it</small></li>
+      <li><b>05</b><span>Pricing</span><small>Clear prices, no long contracts</small></li>
     </ol>
   </div>
   <div class="cover-foot">
@@ -237,7 +260,7 @@ strong { color: var(--text); font-weight: 600; }
       <p class="note">An illustration, not a quote. We work out your real figures together on the call.</p>
     </div>
   </div>
-  <footer class="pg-foot"><span class="motto">Tempus servamus · We save time</span><span>your-domain.com</span><span class="pgn">02 / 06</span></footer>
+  <footer class="pg-foot"><span class="motto">Tempus servamus · We save time</span><span>your-domain.com</span><span class="pgn">02 / 07</span></footer>
 </section><section class="page">
   <header class="pg-head">
   <div class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Omni Tempus"><circle cx="50" cy="50" r="46" fill="none" stroke="#c9a24a" stroke-width="3"/><circle cx="50" cy="50" r="37" fill="none" stroke="#e3121b" stroke-width="1.6"/><g stroke="#c9a24a"><line x1="50.0" y1="10.0" x2="50.0" y2="6.5" stroke-width="3" stroke-linecap="round"/><line x1="70.0" y1="15.4" x2="71.8" y2="12.3" stroke-width="2" stroke-linecap="round"/><line x1="84.6" y1="30.0" x2="87.7" y2="28.2" stroke-width="2" stroke-linecap="round"/><line x1="90.0" y1="50.0" x2="93.5" y2="50.0" stroke-width="3" stroke-linecap="round"/><line x1="84.6" y1="70.0" x2="87.7" y2="71.7" stroke-width="2" stroke-linecap="round"/><line x1="70.0" y1="84.6" x2="71.8" y2="87.7" stroke-width="2" stroke-linecap="round"/><line x1="50.0" y1="90.0" x2="50.0" y2="93.5" stroke-width="3" stroke-linecap="round"/><line x1="30.0" y1="84.6" x2="28.2" y2="87.7" stroke-width="2" stroke-linecap="round"/><line x1="15.4" y1="70.0" x2="12.3" y2="71.8" stroke-width="2" stroke-linecap="round"/><line x1="10.0" y1="50.0" x2="6.5" y2="50.0" stroke-width="3" stroke-linecap="round"/><line x1="15.4" y1="30.0" x2="12.3" y2="28.2" stroke-width="2" stroke-linecap="round"/><line x1="30.0" y1="15.4" x2="28.2" y2="12.3" stroke-width="2" stroke-linecap="round"/></g><path fill="#e3121b" transform="translate(35.20 61.00) scale(0.03 -0.03) translate(-442.5 0)" d="M442 714Q562 714 650.5 669.5Q739 625 787.5 544.0Q836 463 836 350Q836 238 787.5 156.5Q739 75 650.5 30.5Q562 -14 442 -14Q322 -14 233.5 30.5Q145 75 97.0 156.0Q49 237 49 350Q49 462 97.0 543.5Q145 625 233.5 669.5Q322 714 442 714ZM442 28Q513 28 564.0 67.5Q615 107 643.0 179.0Q671 251 671 350Q671 449 643.0 521.0Q615 593 564.0 632.5Q513 672 442 672Q372 672 320.5 632.5Q269 593 241.0 521.0Q213 449 213 350Q213 251 241.0 179.0Q269 107 320.5 67.5Q372 28 442 28Z"/><circle cx="52.21" cy="51.5" r="2" fill="#c9a24a"/><path fill="#e3121b" transform="translate(67.01 61.00) scale(0.03 -0.03) translate(-334.0 0)" d="M409 697V0H259V697ZM654 701V659H14V701ZM654 662V544L644 545V556Q644 603 616.5 630.5Q589 658 542 659V662ZM654 719V690L532 701Q554 701 578.5 704.0Q603 707 624.0 711.0Q645 715 654 719ZM262 73V0H182V10Q182 10 188.5 10.0Q195 10 195 10Q221 10 239.5 28.5Q258 47 259 73ZM406 73H409Q410 47 428.5 28.5Q447 10 473 10Q473 10 479.5 10.0Q486 10 486 10V0H406ZM125 662V659Q79 658 51.5 630.5Q24 603 24 556V545L14 544V662ZM14 719Q24 715 44.5 711.0Q65 707 90.0 704.0Q115 701 136 701L14 690Z"/></svg><span>OMNI <b>TEMPUS</b></span></div>
@@ -256,7 +279,7 @@ strong { color: var(--text); font-weight: 600; }
       <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-11.9 7.6L3 21l1.9-6.1A8.4 8.4 0 1 1 21 11.5z"/></svg></i><b>Plain English</b><span>You'll always understand what we've built and why.</span></div>
     </div>
   </div>
-  <footer class="pg-foot"><span class="motto">Tempus servamus · We save time</span><span>your-domain.com</span><span class="pgn">03 / 06</span></footer>
+  <footer class="pg-foot"><span class="motto">Tempus servamus · We save time</span><span>your-domain.com</span><span class="pgn">03 / 07</span></footer>
 </section><section class="page">
   <header class="pg-head">
   <div class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Omni Tempus"><circle cx="50" cy="50" r="46" fill="none" stroke="#c9a24a" stroke-width="3"/><circle cx="50" cy="50" r="37" fill="none" stroke="#e3121b" stroke-width="1.6"/><g stroke="#c9a24a"><line x1="50.0" y1="10.0" x2="50.0" y2="6.5" stroke-width="3" stroke-linecap="round"/><line x1="70.0" y1="15.4" x2="71.8" y2="12.3" stroke-width="2" stroke-linecap="round"/><line x1="84.6" y1="30.0" x2="87.7" y2="28.2" stroke-width="2" stroke-linecap="round"/><line x1="90.0" y1="50.0" x2="93.5" y2="50.0" stroke-width="3" stroke-linecap="round"/><line x1="84.6" y1="70.0" x2="87.7" y2="71.7" stroke-width="2" stroke-linecap="round"/><line x1="70.0" y1="84.6" x2="71.8" y2="87.7" stroke-width="2" stroke-linecap="round"/><line x1="50.0" y1="90.0" x2="50.0" y2="93.5" stroke-width="3" stroke-linecap="round"/><line x1="30.0" y1="84.6" x2="28.2" y2="87.7" stroke-width="2" stroke-linecap="round"/><line x1="15.4" y1="70.0" x2="12.3" y2="71.8" stroke-width="2" stroke-linecap="round"/><line x1="10.0" y1="50.0" x2="6.5" y2="50.0" stroke-width="3" stroke-linecap="round"/><line x1="15.4" y1="30.0" x2="12.3" y2="28.2" stroke-width="2" stroke-linecap="round"/><line x1="30.0" y1="15.4" x2="28.2" y2="12.3" stroke-width="2" stroke-linecap="round"/></g><path fill="#e3121b" transform="translate(35.20 61.00) scale(0.03 -0.03) translate(-442.5 0)" d="M442 714Q562 714 650.5 669.5Q739 625 787.5 544.0Q836 463 836 350Q836 238 787.5 156.5Q739 75 650.5 30.5Q562 -14 442 -14Q322 -14 233.5 30.5Q145 75 97.0 156.0Q49 237 49 350Q49 462 97.0 543.5Q145 625 233.5 669.5Q322 714 442 714ZM442 28Q513 28 564.0 67.5Q615 107 643.0 179.0Q671 251 671 350Q671 449 643.0 521.0Q615 593 564.0 632.5Q513 672 442 672Q372 672 320.5 632.5Q269 593 241.0 521.0Q213 449 213 350Q213 251 241.0 179.0Q269 107 320.5 67.5Q372 28 442 28Z"/><circle cx="52.21" cy="51.5" r="2" fill="#c9a24a"/><path fill="#e3121b" transform="translate(67.01 61.00) scale(0.03 -0.03) translate(-334.0 0)" d="M409 697V0H259V697ZM654 701V659H14V701ZM654 662V544L644 545V556Q644 603 616.5 630.5Q589 658 542 659V662ZM654 719V690L532 701Q554 701 578.5 704.0Q603 707 624.0 711.0Q645 715 654 719ZM262 73V0H182V10Q182 10 188.5 10.0Q195 10 195 10Q221 10 239.5 28.5Q258 47 259 73ZM406 73H409Q410 47 428.5 28.5Q447 10 473 10Q473 10 479.5 10.0Q486 10 486 10V0H406ZM125 662V659Q79 658 51.5 630.5Q24 603 24 556V545L14 544V662ZM14 719Q24 715 44.5 711.0Q65 707 90.0 704.0Q115 701 136 701L14 690Z"/></svg><span>OMNI <b>TEMPUS</b></span></div>
@@ -284,7 +307,7 @@ strong { color: var(--text); font-weight: 600; }
       </div>
     </div>
   </div>
-  <footer class="pg-foot"><span class="motto">Tempus servamus · We save time</span><span>your-domain.com</span><span class="pgn">04 / 06</span></footer>
+  <footer class="pg-foot"><span class="motto">Tempus servamus · We save time</span><span>your-domain.com</span><span class="pgn">04 / 07</span></footer>
 </section><section class="page">
   <header class="pg-head">
   <div class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Omni Tempus"><circle cx="50" cy="50" r="46" fill="none" stroke="#c9a24a" stroke-width="3"/><circle cx="50" cy="50" r="37" fill="none" stroke="#e3121b" stroke-width="1.6"/><g stroke="#c9a24a"><line x1="50.0" y1="10.0" x2="50.0" y2="6.5" stroke-width="3" stroke-linecap="round"/><line x1="70.0" y1="15.4" x2="71.8" y2="12.3" stroke-width="2" stroke-linecap="round"/><line x1="84.6" y1="30.0" x2="87.7" y2="28.2" stroke-width="2" stroke-linecap="round"/><line x1="90.0" y1="50.0" x2="93.5" y2="50.0" stroke-width="3" stroke-linecap="round"/><line x1="84.6" y1="70.0" x2="87.7" y2="71.7" stroke-width="2" stroke-linecap="round"/><line x1="70.0" y1="84.6" x2="71.8" y2="87.7" stroke-width="2" stroke-linecap="round"/><line x1="50.0" y1="90.0" x2="50.0" y2="93.5" stroke-width="3" stroke-linecap="round"/><line x1="30.0" y1="84.6" x2="28.2" y2="87.7" stroke-width="2" stroke-linecap="round"/><line x1="15.4" y1="70.0" x2="12.3" y2="71.8" stroke-width="2" stroke-linecap="round"/><line x1="10.0" y1="50.0" x2="6.5" y2="50.0" stroke-width="3" stroke-linecap="round"/><line x1="15.4" y1="30.0" x2="12.3" y2="28.2" stroke-width="2" stroke-linecap="round"/><line x1="30.0" y1="15.4" x2="28.2" y2="12.3" stroke-width="2" stroke-linecap="round"/></g><path fill="#e3121b" transform="translate(35.20 61.00) scale(0.03 -0.03) translate(-442.5 0)" d="M442 714Q562 714 650.5 669.5Q739 625 787.5 544.0Q836 463 836 350Q836 238 787.5 156.5Q739 75 650.5 30.5Q562 -14 442 -14Q322 -14 233.5 30.5Q145 75 97.0 156.0Q49 237 49 350Q49 462 97.0 543.5Q145 625 233.5 669.5Q322 714 442 714ZM442 28Q513 28 564.0 67.5Q615 107 643.0 179.0Q671 251 671 350Q671 449 643.0 521.0Q615 593 564.0 632.5Q513 672 442 672Q372 672 320.5 632.5Q269 593 241.0 521.0Q213 449 213 350Q213 251 241.0 179.0Q269 107 320.5 67.5Q372 28 442 28Z"/><circle cx="52.21" cy="51.5" r="2" fill="#c9a24a"/><path fill="#e3121b" transform="translate(67.01 61.00) scale(0.03 -0.03) translate(-334.0 0)" d="M409 697V0H259V697ZM654 701V659H14V701ZM654 662V544L644 545V556Q644 603 616.5 630.5Q589 658 542 659V662ZM654 719V690L532 701Q554 701 578.5 704.0Q603 707 624.0 711.0Q645 715 654 719ZM262 73V0H182V10Q182 10 188.5 10.0Q195 10 195 10Q221 10 239.5 28.5Q258 47 259 73ZM406 73H409Q410 47 428.5 28.5Q447 10 473 10Q473 10 479.5 10.0Q486 10 486 10V0H406ZM125 662V659Q79 658 51.5 630.5Q24 603 24 556V545L14 544V662ZM14 719Q24 715 44.5 711.0Q65 707 90.0 704.0Q115 701 136 701L14 690Z"/></svg><span>OMNI <b>TEMPUS</b></span></div>
@@ -315,7 +338,43 @@ strong { color: var(--text); font-weight: 600; }
       </div>
     </div>
   </div>
-  <footer class="pg-foot"><span class="motto">Tempus servamus · We save time</span><span>your-domain.com</span><span class="pgn">05 / 06</span></footer>
+  <footer class="pg-foot"><span class="motto">Tempus servamus · We save time</span><span>your-domain.com</span><span class="pgn">05 / 07</span></footer>
+</section><section class="page">
+  <header class="pg-head">
+  <div class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Omni Tempus"><circle cx="50" cy="50" r="46" fill="none" stroke="#c9a24a" stroke-width="3"/><circle cx="50" cy="50" r="37" fill="none" stroke="#e3121b" stroke-width="1.6"/><g stroke="#c9a24a"><line x1="50.0" y1="10.0" x2="50.0" y2="6.5" stroke-width="3" stroke-linecap="round"/><line x1="70.0" y1="15.4" x2="71.8" y2="12.3" stroke-width="2" stroke-linecap="round"/><line x1="84.6" y1="30.0" x2="87.7" y2="28.2" stroke-width="2" stroke-linecap="round"/><line x1="90.0" y1="50.0" x2="93.5" y2="50.0" stroke-width="3" stroke-linecap="round"/><line x1="84.6" y1="70.0" x2="87.7" y2="71.7" stroke-width="2" stroke-linecap="round"/><line x1="70.0" y1="84.6" x2="71.8" y2="87.7" stroke-width="2" stroke-linecap="round"/><line x1="50.0" y1="90.0" x2="50.0" y2="93.5" stroke-width="3" stroke-linecap="round"/><line x1="30.0" y1="84.6" x2="28.2" y2="87.7" stroke-width="2" stroke-linecap="round"/><line x1="15.4" y1="70.0" x2="12.3" y2="71.8" stroke-width="2" stroke-linecap="round"/><line x1="10.0" y1="50.0" x2="6.5" y2="50.0" stroke-width="3" stroke-linecap="round"/><line x1="15.4" y1="30.0" x2="12.3" y2="28.2" stroke-width="2" stroke-linecap="round"/><line x1="30.0" y1="15.4" x2="28.2" y2="12.3" stroke-width="2" stroke-linecap="round"/></g><path fill="#e3121b" transform="translate(35.20 61.00) scale(0.03 -0.03) translate(-442.5 0)" d="M442 714Q562 714 650.5 669.5Q739 625 787.5 544.0Q836 463 836 350Q836 238 787.5 156.5Q739 75 650.5 30.5Q562 -14 442 -14Q322 -14 233.5 30.5Q145 75 97.0 156.0Q49 237 49 350Q49 462 97.0 543.5Q145 625 233.5 669.5Q322 714 442 714ZM442 28Q513 28 564.0 67.5Q615 107 643.0 179.0Q671 251 671 350Q671 449 643.0 521.0Q615 593 564.0 632.5Q513 672 442 672Q372 672 320.5 632.5Q269 593 241.0 521.0Q213 449 213 350Q213 251 241.0 179.0Q269 107 320.5 67.5Q372 28 442 28Z"/><circle cx="52.21" cy="51.5" r="2" fill="#c9a24a"/><path fill="#e3121b" transform="translate(67.01 61.00) scale(0.03 -0.03) translate(-334.0 0)" d="M409 697V0H259V697ZM654 701V659H14V701ZM654 662V544L644 545V556Q644 603 616.5 630.5Q589 658 542 659V662ZM654 719V690L532 701Q554 701 578.5 704.0Q603 707 624.0 711.0Q645 715 654 719ZM262 73V0H182V10Q182 10 188.5 10.0Q195 10 195 10Q221 10 239.5 28.5Q258 47 259 73ZM406 73H409Q410 47 428.5 28.5Q447 10 473 10Q473 10 479.5 10.0Q486 10 486 10V0H406ZM125 662V659Q79 658 51.5 630.5Q24 603 24 556V545L14 544V662ZM14 719Q24 715 44.5 711.0Q65 707 90.0 704.0Q115 701 136 701L14 690Z"/></svg><span>OMNI <b>TEMPUS</b></span></div>
+  <div class="pg-section">05 · Pricing</div>
+</header>
+  <div class="pg-body">
+    <span class="eyebrow">05 · Pricing</span>
+    <h2>Clear prices. <span class="accent">No long contracts.</span></h2>
+    <p class="intro">Every project starts with a free call, and you'll always have a fixed written quote before any work begins. If something won't pay for itself, we'll say so.</p>
+
+    <h4 class="tier">1 · Start here</h4>
+    <div class="price-row two-up">
+      <div class="price-card "><h3>Discovery call</h3><div class="price"><b>Free</b><small>30 minutes</small></div><p>We learn how your business runs and spot the biggest time drains. No obligation.</p></div>
+      <div class="price-card gold-card"><h3>Cost &amp; opportunity map</h3><div class="price"><b>£495</b><small>fixed price</small></div><p>Every repetitive task we find, with an hours and pounds figure on each and a written plan. <strong>Taken off your build cost if you go ahead.</strong></p></div>
+    </div>
+
+    <h4 class="tier">2 · Build</h4>
+    <div class="price-row three-up">
+      <div class="price-card "><h3>Starter</h3><div class="price"><small class="pre">From</small><b>£1,495</b><small></small></div><p>One automation, built, tested and launched.</p><ul class="ticks small"><li>e.g. lead follow-up or invoice chasing</li><li>Set up in your existing tools</li><li>Team walkthrough at launch</li></ul></div>
+      <div class="price-card red-card"><h3>Growth</h3><div class="price"><small class="pre">From</small><b>£3,500</b><small></small></div><p>Two or three connected automations, or an AI agent.</p><ul class="ticks small"><li>e.g. enquiries, bookings and CRM working together</li><li>Built and tested with your team</li><li>Team walkthrough at launch</li></ul></div>
+      <div class="price-card "><h3>Custom</h3><div class="price"><b>Quoted</b><small>typically £5,000+</small></div><p>Larger projects across several systems or departments.</p><ul class="ticks small"><li>Scoped from your cost &amp; opportunity map</li><li>Delivered in stages</li></ul></div>
+    </div>
+
+    <h4 class="tier">3 · Keep it running</h4>
+    <div class="price-row two-up">
+      <div class="price-card "><h3>Care plan</h3><div class="price"><small class="pre">From</small><b>£195</b><small>a month</small></div><p>We monitor everything we've built, fix issues and make small changes.</p></div>
+      <div class="price-card "><h3>Growth plan</h3><div class="price"><small class="pre">From</small><b>£495</b><small>a month</small></div><p>Everything in Care, plus a monthly review and new improvements to save you more time.</p></div>
+    </div>
+
+    <div class="small-print">
+      <div><b>Monthly rolling</b>Plans run month to month. Cancel any time with 30 days' notice.</div>
+      <div><b>Software &amp; AI usage</b>Paid at cost, straight to the providers. Typically £40 to £150 a month.</div>
+      <div><b>No VAT</b>We're not VAT registered, so there's no VAT to add.</div>
+    </div>
+  </div>
+  <footer class="pg-foot"><span class="motto">Tempus servamus · We save time</span><span>your-domain.com</span><span class="pgn">06 / 07</span></footer>
 </section><section class="page">
   <header class="pg-head">
   <div class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Omni Tempus"><circle cx="50" cy="50" r="46" fill="none" stroke="#c9a24a" stroke-width="3"/><circle cx="50" cy="50" r="37" fill="none" stroke="#e3121b" stroke-width="1.6"/><g stroke="#c9a24a"><line x1="50.0" y1="10.0" x2="50.0" y2="6.5" stroke-width="3" stroke-linecap="round"/><line x1="70.0" y1="15.4" x2="71.8" y2="12.3" stroke-width="2" stroke-linecap="round"/><line x1="84.6" y1="30.0" x2="87.7" y2="28.2" stroke-width="2" stroke-linecap="round"/><line x1="90.0" y1="50.0" x2="93.5" y2="50.0" stroke-width="3" stroke-linecap="round"/><line x1="84.6" y1="70.0" x2="87.7" y2="71.7" stroke-width="2" stroke-linecap="round"/><line x1="70.0" y1="84.6" x2="71.8" y2="87.7" stroke-width="2" stroke-linecap="round"/><line x1="50.0" y1="90.0" x2="50.0" y2="93.5" stroke-width="3" stroke-linecap="round"/><line x1="30.0" y1="84.6" x2="28.2" y2="87.7" stroke-width="2" stroke-linecap="round"/><line x1="15.4" y1="70.0" x2="12.3" y2="71.8" stroke-width="2" stroke-linecap="round"/><line x1="10.0" y1="50.0" x2="6.5" y2="50.0" stroke-width="3" stroke-linecap="round"/><line x1="15.4" y1="30.0" x2="12.3" y2="28.2" stroke-width="2" stroke-linecap="round"/><line x1="30.0" y1="15.4" x2="28.2" y2="12.3" stroke-width="2" stroke-linecap="round"/></g><path fill="#e3121b" transform="translate(35.20 61.00) scale(0.03 -0.03) translate(-442.5 0)" d="M442 714Q562 714 650.5 669.5Q739 625 787.5 544.0Q836 463 836 350Q836 238 787.5 156.5Q739 75 650.5 30.5Q562 -14 442 -14Q322 -14 233.5 30.5Q145 75 97.0 156.0Q49 237 49 350Q49 462 97.0 543.5Q145 625 233.5 669.5Q322 714 442 714ZM442 28Q513 28 564.0 67.5Q615 107 643.0 179.0Q671 251 671 350Q671 449 643.0 521.0Q615 593 564.0 632.5Q513 672 442 672Q372 672 320.5 632.5Q269 593 241.0 521.0Q213 449 213 350Q213 251 241.0 179.0Q269 107 320.5 67.5Q372 28 442 28Z"/><circle cx="52.21" cy="51.5" r="2" fill="#c9a24a"/><path fill="#e3121b" transform="translate(67.01 61.00) scale(0.03 -0.03) translate(-334.0 0)" d="M409 697V0H259V697ZM654 701V659H14V701ZM654 662V544L644 545V556Q644 603 616.5 630.5Q589 658 542 659V662ZM654 719V690L532 701Q554 701 578.5 704.0Q603 707 624.0 711.0Q645 715 654 719ZM262 73V0H182V10Q182 10 188.5 10.0Q195 10 195 10Q221 10 239.5 28.5Q258 47 259 73ZM406 73H409Q410 47 428.5 28.5Q447 10 473 10Q473 10 479.5 10.0Q486 10 486 10V0H406ZM125 662V659Q79 658 51.5 630.5Q24 603 24 556V545L14 544V662ZM14 719Q24 715 44.5 711.0Q65 707 90.0 704.0Q115 701 136 701L14 690Z"/></svg><span>OMNI <b>TEMPUS</b></span></div>
@@ -350,7 +409,7 @@ strong { color: var(--text); font-weight: 600; }
       </div>
     </div>
   </div>
-  <footer class="pg-foot"><span class="motto">Tempus servamus · We save time</span><span>your-domain.com</span><span class="pgn">06 / 06</span></footer>
+  <footer class="pg-foot"><span class="motto">Tempus servamus · We save time</span><span>your-domain.com</span><span class="pgn">07 / 07</span></footer>
 </section>
 </body>
 </html>

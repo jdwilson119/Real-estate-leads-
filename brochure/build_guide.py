@@ -57,6 +57,7 @@ I = {
     "grow": '<path d="M23 6 13.5 15.5l-5-5L1 18"/><path d="M17 6h6v6"/>',
     "phone": '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/>',
     "globe": '<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/>',
+    "pin": '<path d="M12 2v20M2 12h20"/>',
     "chat": '<path d="M21 11.5a8.4 8.4 0 0 1-11.9 7.6L3 21l1.9-6.1A8.4 8.4 0 1 1 21 11.5z"/>',
 }
 
@@ -67,7 +68,7 @@ def head(section, n):
 </header>'''
 
 def foot(n):
-    return f'''<footer class="pg-foot"><span class="motto">Tempus servamus · We save time</span><span>{CONTACT["web"]}</span><span class="pgn">{n:02d} / 06</span></footer>'''
+    return f'''<footer class="pg-foot"><span class="motto">Tempus servamus · We save time</span><span>{CONTACT["web"]}</span><span class="pgn">{n:02d} / 07</span></footer>'''
 
 PAGES = []
 
@@ -86,6 +87,7 @@ PAGES.append(f'''<section class="page cover">
       <li><b>02</b><span>The Plan</span><small>How we work, start to finish</small></li>
       <li><b>03</b><span>The Action</span><small>What we actually build</small></li>
       <li><b>04</b><span>The Results</span><small>What changes, and how we measure it</small></li>
+      <li><b>05</b><span>Pricing</span><small>Clear prices, no long contracts</small></li>
     </ol>
   </div>
   <div class="cover-foot">
@@ -243,14 +245,60 @@ PAGES.append(f'''<section class="page">
   {foot(5)}
 </section>''')
 
-# ---------------------------------------------------------------- 6. Before our call
+# ---------------------------------------------------------------- 6. Pricing
+def price_card(title, price, unit, desc, items=(), cls=""):
+    lis = "".join(f"<li>{i}</li>" for i in items)
+    ul = f'<ul class="ticks small">{lis}</ul>' if items else ""
+    pre = ""
+    if unit.startswith("from"):  # "From £1,495", "From £195 a month"
+        pre = '<small class="pre">From</small>'
+        unit = "a month" if "month" in unit else ""
+    return (f'<div class="price-card {cls}"><h3>{title}</h3>'
+            f'<div class="price">{pre}<b>{price}</b><small>{unit}</small></div><p>{desc}</p>{ul}</div>')
+
+PAGES.append(f"""<section class="page">
+  {head("05 · Pricing", 6)}
+  <div class="pg-body">
+    <span class="eyebrow">05 · Pricing</span>
+    <h2>Clear prices. <span class="accent">No long contracts.</span></h2>
+    <p class="intro">Every project starts with a free call, and you'll always have a fixed written quote before any work begins. If something won't pay for itself, we'll say so.</p>
+
+    <h4 class="tier">1 · Start here</h4>
+    <div class="price-row two-up">
+      {price_card("Discovery call", "Free", "30 minutes", "We learn how your business runs and spot the biggest time drains. No obligation.")}
+      {price_card("Cost &amp; opportunity map", "£495", "fixed price", "Every repetitive task we find, with an hours and pounds figure on each and a written plan. <strong>Taken off your build cost if you go ahead.</strong>", cls="gold-card")}
+    </div>
+
+    <h4 class="tier">2 · Build</h4>
+    <div class="price-row three-up">
+      {price_card("Starter", "£1,495", "from", "One automation, built, tested and launched.", ["e.g. lead follow-up or invoice chasing", "Set up in your existing tools", "Team walkthrough at launch"])}
+      {price_card("Growth", "£3,500", "from", "Two or three connected automations, or an AI agent.", ["e.g. enquiries, bookings and CRM working together", "Built and tested with your team", "Team walkthrough at launch"], cls="red-card")}
+      {price_card("Custom", "Quoted", "typically £5,000+", "Larger projects across several systems or departments.", ["Scoped from your cost &amp; opportunity map", "Delivered in stages"])}
+    </div>
+
+    <h4 class="tier">3 · Keep it running</h4>
+    <div class="price-row two-up">
+      {price_card("Care plan", "£195", "from, per month", "We monitor everything we've built, fix issues and make small changes.")}
+      {price_card("Growth plan", "£495", "from, per month", "Everything in Care, plus a monthly review and new improvements to save you more time.")}
+    </div>
+
+    <div class="small-print">
+      <div><b>Monthly rolling</b>Plans run month to month. Cancel any time with 30 days' notice.</div>
+      <div><b>Software &amp; AI usage</b>Paid at cost, straight to the providers. Typically £40 to £150 a month.</div>
+      <div><b>No VAT</b>We're not VAT registered, so there's no VAT to add.</div>
+    </div>
+  </div>
+  {foot(6)}
+</section>""")
+
+# ---------------------------------------------------------------- 7. Before our call
 qs = ["Which tasks does your team repeat every day or every week?",
       "Where do things wait, slip or get forgotten?",
       "Which tools and systems do you use day to day?",
       "If you got 10 hours back each week, what would you do with them?",
       "Who else should join the call?"]
 PAGES.append(f'''<section class="page">
-  {head("Before our call", 6)}
+  {head("Before our call", 7)}
   <div class="pg-body">
     <span class="eyebrow">Before our call</span>
     <h2>Get the most from <span class="accent">our call.</span></h2>
@@ -280,7 +328,7 @@ PAGES.append(f'''<section class="page">
       </div>
     </div>
   </div>
-  {foot(6)}
+  {foot(7)}
 </section>''')
 
 CSS = (HERE / "guide.css").read_text()
