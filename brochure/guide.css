@@ -189,3 +189,29 @@ strong { color: var(--text); font-weight: 600; }
 .small-print div { color: var(--muted); font-size: 8.3pt; line-height: 1.45; }
 .small-print b { display: block; color: var(--gold); font-size: 7pt; letter-spacing: .18em; text-transform: uppercase; margin-bottom: 1.2mm; }
 .price .pre { margin-right: -0.5mm; }
+
+/* ---------- front cover ---------- */
+.front {
+  padding: 0 16mm;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(227,18,27,.22), transparent 38%),
+    radial-gradient(ellipse 90% 50% at 50% 100%, rgba(201,162,74,.08), transparent 70%),
+    var(--bg);
+}
+.front-main { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding-top: 18mm; }
+.front-seal svg { width: 112mm; height: 112mm; display: block; filter: drop-shadow(0 0 18mm rgba(227,18,27,.35)); }
+.front-name { font-family: var(--roman); font-weight: 700; font-size: 34pt; letter-spacing: .16em; margin-top: 12mm; padding-left: .16em; line-height: 1; }
+.front-name b { color: var(--gold); font-weight: 700; }
+.front-tag { margin-top: 5mm; font-size: 10pt; font-weight: 500; letter-spacing: .34em; text-transform: uppercase; color: var(--muted); padding-left: .34em; }
+.front-rule { width: 34mm; height: 1px; margin: 11mm 0 9mm; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+.front-slogan { font-family: var(--roman); font-weight: 700; font-size: 22pt; letter-spacing: .14em; color: var(--gold-soft); text-transform: uppercase; padding-left: .14em; }
+.front-slogan-en { margin-top: 3mm; font-size: 12pt; letter-spacing: .3em; text-transform: uppercase; color: var(--red); font-weight: 600; padding-left: .3em; }
+.front-foot { display: grid; grid-template-columns: 1.1fr 1fr 1fr; gap: 9mm; align-items: end; padding: 0 0 14mm; border-top: 1px solid var(--line); padding-top: 7mm; }
+.front-doc { font-family: var(--display); font-weight: 600; font-size: 12pt; }
+.front-doc small { display: block; font-family: var(--body); font-weight: 500; font-size: 8pt; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); margin-top: 1.5mm; }
+.front .fill small { margin-bottom: 6mm; }
+
+/* introduction page (the old cover) now has the normal header and footer */
+.cover.intro-page { padding-bottom: 0; }
+.cover.intro-page .pg-head, .cover.intro-page .cover-main { position: relative; }
+.cover.intro-page .cover-main { padding: 6mm 0 10mm; }

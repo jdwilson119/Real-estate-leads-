@@ -68,16 +68,31 @@ def head(section, n):
 </header>'''
 
 def foot(n):
-    return f'''<footer class="pg-foot"><span class="motto">Tempus servamus · We save time</span><span>{CONTACT["web"]}</span><span class="pgn">{n:02d} / 07</span></footer>'''
+    return f'''<footer class="pg-foot"><span class="motto">Tempus servamus · We save time</span><span>{CONTACT["web"]}</span><span class="pgn">__PGN__</span></footer>'''
 
 PAGES = []
 
-# ---------------------------------------------------------------- 1. Cover
-PAGES.append(f'''<section class="page cover">
-  {clock_bg("clock-bg cover-clock")}
-  <div class="cover-top">
-    <div class="brand big">{SEAL}<span>OMNI <b>TEMPUS</b><small>AI Automation Agency</small></span></div>
+# ---------------------------------------------------------------- 1. Front cover
+PAGES.append(f'''<section class="page front">
+  <div class="front-main">
+    <div class="front-seal">{SEAL}</div>
+    <div class="front-name">OMNI <b>TEMPUS</b></div>
+    <div class="front-tag">AI Automation Agency</div>
+    <div class="front-rule"></div>
+    <div class="front-slogan">Tempus servamus</div>
+    <div class="front-slogan-en">We save time</div>
   </div>
+  <div class="front-foot">
+    <div class="front-doc">Client guide<small>Read before our call</small></div>
+    <div class="fill"><small>Prepared for</small><span></span></div>
+    <div class="fill"><small>Call date</small><span></span></div>
+  </div>
+</section>''')
+
+# ---------------------------------------------------------------- 2. Introduction & contents
+PAGES.append(f'''<section class="page cover intro-page">
+  {clock_bg("clock-bg cover-clock")}
+  {head("Introduction", 2)}
   <div class="cover-main">
     <span class="eyebrow">Client guide · Read before our call</span>
     <h1>Give your team<br>their time <span class="grad">back<span class="dot">.</span></span></h1>
@@ -90,10 +105,7 @@ PAGES.append(f'''<section class="page cover">
       <li><b>05</b><span>Pricing</span><small>Clear prices, no long contracts</small></li>
     </ol>
   </div>
-  <div class="cover-foot">
-    <div class="fill"><small>Prepared for</small><span></span></div>
-    <div class="fill"><small>Call date</small><span></span></div>
-  </div>
+  {foot(2)}
 </section>''')
 
 # ---------------------------------------------------------------- 2. The Reason
@@ -147,7 +159,7 @@ PAGES.append(f'''<section class="page">
 # ---------------------------------------------------------------- 3. The Plan
 steps = [
     ("Discovery call", "We learn how your business runs day to day: who does what, which tools you use, and where things wait or slip.",
-     "Walk us through a typical week. No preparation needed beyond page 6."),
+     "Walk us through a typical week. No preparation needed beyond the last page."),
     ("Cost & opportunity map", "We list the repetitive tasks we found, put an hours and pounds figure on each, and rank them by what automating them would return.",
      "A clear written plan with costs, so you can decide with no obligation."),
     ("Build & test", "We build the automations around the tools you already use, and test them on real work alongside your team before anything goes live.",
@@ -234,7 +246,7 @@ PAGES.append(f'''<section class="page">
         </ol>
       </div>
       <div class="bars">
-        <span class="eyebrow">The example from page 2</span>
+        <span class="eyebrow">The example from page 3</span>
         <div class="bar-row"><small>Before</small><div class="bar"><span style="width:100%"></span></div><b>40 hrs a week</b></div>
         <div class="bar-row"><small>After</small><div class="bar"><span class="after" style="width:40%"></span></div><b>16 hrs a week</b></div>
         <p><strong>24 hours a week</strong> handed back to the team. That's £22,080 a year in the example.</p>
@@ -331,6 +343,13 @@ PAGES.append(f'''<section class="page">
   {foot(7)}
 </section>''')
 
+def number_pages(pages):
+    total = len(pages)
+    out = []
+    for i, pg in enumerate(pages, start=1):
+        out.append(pg.replace("__PGN__", f"{i:02d} / {total:02d}"))
+    return "".join(out)
+
 CSS = (HERE / "guide.css").read_text()
 html = f'''<!doctype html>
 <html lang="en-GB">
@@ -343,7 +362,7 @@ html = f'''<!doctype html>
 <style>{CSS}</style>
 </head>
 <body>
-{"".join(PAGES)}
+{number_pages(PAGES)}
 </body>
 </html>
 '''
