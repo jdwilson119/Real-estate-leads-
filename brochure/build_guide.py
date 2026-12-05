@@ -80,7 +80,7 @@ PAGES.append(f'''<section class="page cover">
   </div>
   <div class="cover-main">
     <span class="eyebrow">Client guide · Read before our call</span>
-    <h1>Give your team<br>their <span class="grad">time back.</span></h1>
+    <h1>Give your team<br>their time <span class="grad">back<span class="dot">.</span></span></h1>
     <p class="lede">How Omni Tempus finds the work that's quietly costing your business, and hands it to AI. It takes about five minutes to read, and it'll make our first call far more useful.</p>
     <ol class="contents">
       <li><b>01</b><span>The Reason</span><small>What busywork really costs</small></li>

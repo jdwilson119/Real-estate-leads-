@@ -50,7 +50,9 @@ h1 { font-size: 40pt; margin-top: 5mm; }
 h2 { font-size: 23pt; margin-top: 3.5mm; max-width: 165mm; text-wrap: balance; }
 h3 { font-size: 10.5pt; letter-spacing: -.005em; line-height: 1.25; }
 .accent { color: var(--red); }
-.grad { background: linear-gradient(100deg, var(--text) 5%, var(--gold-soft) 50%, var(--red) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+/* solid colours only: gradient-clipped text turns invisible in many PDF viewers */
+.grad { color: var(--gold-soft); }
+.grad .dot { color: var(--red); }
 .intro { color: var(--muted); font-size: 11pt; max-width: 160mm; margin: 4mm 0 7mm; }
 p { margin: 0; }
 strong { color: var(--text); font-weight: 600; }
@@ -65,7 +67,7 @@ strong { color: var(--text); font-weight: 600; }
 .contents { list-style: none; padding: 0; margin: 13mm 0 0; display: grid; gap: 0; max-width: 112mm; }
 .contents li { display: grid; grid-template-columns: 12mm 35mm 1fr; align-items: baseline; padding: 3.6mm 0; border-top: 1px solid var(--line-strong); }
 .contents li:last-child { border-bottom: 1px solid var(--line-strong); }
-.contents b { font-family: var(--display); color: transparent; -webkit-text-stroke: .6px var(--gold); font-size: 13pt; }
+.contents b { font-family: var(--display); color: var(--gold); font-size: 13pt; }
 .contents span { font-family: var(--display); font-weight: 600; font-size: 11pt; }
 .contents small { color: var(--muted); font-size: 9pt; }
 .cover-foot { display: grid; grid-template-columns: 1fr 1fr; gap: 10mm; }
@@ -101,7 +103,7 @@ strong { color: var(--text); font-weight: 600; }
 .steps { list-style: none; padding: 0; margin: 0; }
 .steps li { display: grid; grid-template-columns: 18mm 1fr; gap: 4mm; padding: 5mm 0; border-top: 1px solid var(--line); }
 .steps li:last-child { border-bottom: 1px solid var(--line); }
-.step-n { font-family: var(--display); font-weight: 600; font-size: 20pt; color: transparent; -webkit-text-stroke: .8px var(--gold); line-height: 1; }
+.step-n { font-family: var(--display); font-weight: 600; font-size: 20pt; color: var(--gold); line-height: 1; }
 .steps h3 { font-size: 12pt; margin-bottom: 1.5mm; }
 .steps p { color: var(--muted); }
 .steps .you { margin-top: 2mm; color: var(--text); font-size: 9.5pt; }
