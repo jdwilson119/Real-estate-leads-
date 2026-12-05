@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Omni Tempus | Client Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&family=Unbounded:wght@500;600&display=swap" rel="stylesheet">
+<style>/* Omni Tempus client guide: A4 portrait, same black / red / gold system as the website */
+@page { size: A4; margin: 0; }
+:root {
+  --bg: #050505; --panel: #0f0d0d; --panel-2: #141111;
+  --line: rgba(255,255,255,.09); --line-strong: rgba(255,255,255,.16);
+  --red: #e3121b; --red-bright: #ff2a32; --gold: #c9a24a; --gold-soft: #e2c47c;
+  --text: #f3efe8; --muted: #a29d94; --faint: #6b665f;
+  --display: "Unbounded", "Inter", system-ui, sans-serif;
+  --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --roman: "Cinzel", Georgia, serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+html, body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--body); font-size: 10.5pt; line-height: 1.55; }
+
+.page {
+  position: relative; width: 210mm; height: 297mm; overflow: hidden;
+  padding: 14mm 16mm 0; display: flex; flex-direction: column;
+  background:
+    radial-gradient(ellipse 80% 45% at 100% 0%, rgba(227,18,27,.13), transparent 70%),
+    radial-gradient(ellipse 60% 40% at 0% 100%, rgba(201,162,74,.07), transparent 70%),
+    var(--bg);
+  page-break-after: always; break-after: page;
+}
+.page:last-child { page-break-after: auto; break-after: auto; }
+
+/* brand */
+.brand { display: flex; align-items: center; gap: 3mm; font-family: var(--roman); font-weight: 700; letter-spacing: .14em; font-size: 11pt; }
+.brand svg { width: 10mm; height: 10mm; flex: none; }
+.brand b { color: var(--gold); font-weight: 700; }
+.brand.big { font-size: 15pt; gap: 4mm; }
+.brand.big svg { width: 17mm; height: 17mm; }
+.brand.big small { display: block; font-family: var(--body); font-weight: 500; letter-spacing: .12em; text-transform: uppercase; font-size: 7.5pt; color: var(--muted); margin-top: 1mm; }
+
+.pg-head { display: flex; justify-content: space-between; align-items: center; padding-bottom: 5mm; border-bottom: 1px solid var(--line); }
+.pg-section { font-size: 8pt; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+.pg-body { flex: 1; padding-top: 9mm; display: flex; flex-direction: column; }
+.pg-foot {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 4.5mm 0 6mm; border-top: 1px solid var(--line); font-size: 8pt; color: var(--faint);
+}
+.motto { font-family: var(--roman); letter-spacing: .12em; color: var(--gold); }
+.pgn { font-variant-numeric: tabular-nums; letter-spacing: .1em; }
+
+/* type */
+.eyebrow { display: inline-flex; align-items: center; gap: 2.5mm; font-size: 7.5pt; letter-spacing: .24em; text-transform: uppercase; color: var(--gold); font-weight: 600; }
+.eyebrow::before { content: ""; width: 7mm; height: 1px; background: linear-gradient(90deg, var(--gold), transparent); }
+h1, h2, h3 { font-family: var(--display); font-weight: 600; margin: 0; letter-spacing: -.02em; line-height: 1.08; }
+h1 { font-size: 40pt; margin-top: 5mm; }
+h2 { font-size: 23pt; margin-top: 3.5mm; max-width: 165mm; text-wrap: balance; }
+h3 { font-size: 10.5pt; letter-spacing: -.005em; line-height: 1.25; }
+.accent { color: var(--red); }
+.grad { background: linear-gradient(100deg, var(--text) 5%, var(--gold-soft) 50%, var(--red) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.intro { color: var(--muted); font-size: 11pt; max-width: 160mm; margin: 4mm 0 7mm; }
+p { margin: 0; }
+strong { color: var(--text); font-weight: 600; }
+.note { color: var(--faint); font-size: 8pt; margin-top: 2mm; }
+
+/* ---------- cover ---------- */
+.cover { padding-bottom: 14mm; }
+.cover-clock { position: absolute; width: 170mm; height: 170mm; right: -80mm; top: 150mm; opacity: .5; }
+.cover-top, .cover-main, .cover-foot { position: relative; }
+.cover-main { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+.cover .lede { color: var(--muted); font-size: 12.5pt; max-width: 118mm; margin-top: 7mm; }
+.contents { list-style: none; padding: 0; margin: 13mm 0 0; display: grid; gap: 0; max-width: 112mm; }
+.contents li { display: grid; grid-template-columns: 12mm 35mm 1fr; align-items: baseline; padding: 3.6mm 0; border-top: 1px solid var(--line-strong); }
+.contents li:last-child { border-bottom: 1px solid var(--line-strong); }
+.contents b { font-family: var(--display); color: transparent; -webkit-text-stroke: .6px var(--gold); font-size: 13pt; }
+.contents span { font-family: var(--display); font-weight: 600; font-size: 11pt; }
+.contents small { color: var(--muted); font-size: 9pt; }
+.cover-foot { display: grid; grid-template-columns: 1fr 1fr; gap: 10mm; }
+.fill small { display: block; font-size: 7.5pt; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); margin-bottom: 7mm; }
+.fill span { display: block; border-bottom: 1px solid var(--line-strong); }
+
+/* ---------- shared blocks ---------- */
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 9mm; }
+.two h3 { margin-bottom: 3.5mm; }
+.tasks, .ticks { list-style: none; padding: 0; margin: 0; display: grid; gap: 2.6mm; }
+.tasks li { display: flex; gap: 3mm; align-items: center; }
+.tasks i { width: 8mm; height: 8mm; border-radius: 2mm; display: grid; place-items: center; flex: none;
+  background: rgba(227,18,27,.1); border: 1px solid rgba(227,18,27,.32); color: var(--red-bright); }
+.tasks svg, .res svg, .act svg, .promise svg, .contact svg { width: 4.2mm; height: 4.2mm; }
+.ticks li { position: relative; padding-left: 6mm; color: var(--muted); }
+.ticks li::before { content: ""; position: absolute; left: 0; top: 1.6mm; width: 2.2mm; height: 2.2mm; border-radius: 50%; border: 1.5px solid var(--gold); }
+.ticks.small li { font-size: 9.5pt; }
+
+.example {
+  margin-top: auto; margin-bottom: 9mm; padding: 7mm 8mm; border-radius: 4mm;
+  border: 1px solid rgba(227,18,27,.35);
+  background: radial-gradient(ellipse 70% 120% at 100% 0%, rgba(227,18,27,.22), transparent 60%), var(--panel);
+}
+.sum { display: flex; align-items: flex-end; gap: 3mm; margin: 4.5mm 0 4mm; }
+.sum div { flex: 1; }
+.sum b { display: block; font-family: var(--display); font-size: 15pt; font-weight: 600; line-height: 1; }
+.sum small { display: block; color: var(--muted); font-size: 7.5pt; margin-top: 1.5mm; line-height: 1.3; }
+.sum em { font-style: normal; color: var(--gold); font-size: 14pt; padding-bottom: 3mm; }
+.sum .total b { color: var(--gold-soft); font-size: 17pt; }
+.example p { color: var(--muted); }
+
+/* plan */
+.steps { list-style: none; padding: 0; margin: 0; }
+.steps li { display: grid; grid-template-columns: 18mm 1fr; gap: 4mm; padding: 5mm 0; border-top: 1px solid var(--line); }
+.steps li:last-child { border-bottom: 1px solid var(--line); }
+.step-n { font-family: var(--display); font-weight: 600; font-size: 20pt; color: transparent; -webkit-text-stroke: .8px var(--gold); line-height: 1; }
+.steps h3 { font-size: 12pt; margin-bottom: 1.5mm; }
+.steps p { color: var(--muted); }
+.steps .you { margin-top: 2mm; color: var(--text); font-size: 9.5pt; }
+.steps .you b { display: inline-block; margin-right: 2.5mm; font-size: 7pt; letter-spacing: .18em; text-transform: uppercase; color: var(--gold); }
+.promise { margin-top: auto; margin-bottom: 9mm; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; }
+.promise div { padding: 5mm; border-radius: 3mm; border: 1px solid var(--line); background: var(--panel); display: flex; flex-direction: column; gap: 1.5mm; }
+.promise i { color: var(--gold); }
+.promise b { font-family: var(--display); font-weight: 600; font-size: 10pt; }
+.promise span { color: var(--muted); font-size: 9pt; line-height: 1.45; }
+
+/* action */
+.actions { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
+.act { padding: 4.5mm 5mm; border-radius: 3mm; border: 1px solid var(--line); background: var(--panel); }
+.act-h { display: flex; align-items: center; gap: 2.5mm; margin-bottom: 2.5mm; }
+.act-h i { color: var(--red-bright); display: grid; }
+.act p { font-size: 9pt; line-height: 1.45; display: grid; grid-template-columns: 13mm 1fr; }
+.act p b { font-size: 6.5pt; letter-spacing: .16em; text-transform: uppercase; padding-top: .6mm; }
+.act .before { color: var(--faint); margin-bottom: 1.5mm; }
+.act .before b { color: var(--faint); }
+.act .after { color: var(--text); }
+.act .after b { color: var(--gold); }
+.two.tight { margin-top: auto; margin-bottom: 9mm; gap: 4mm; }
+.panel { padding: 5mm 5.5mm; border-radius: 3mm; border: 1px solid rgba(201,162,74,.3); background: var(--panel-2); }
+.panel p { color: var(--muted); font-size: 9.5pt; }
+
+/* results */
+.results { display: grid; gap: 0; }
+.res { display: grid; grid-template-columns: 11mm 1fr; gap: 4mm; align-items: center; padding: 3.6mm 0; border-top: 1px solid var(--line); }
+.res:last-child { border-bottom: 1px solid var(--line); }
+.res i { width: 11mm; height: 11mm; border-radius: 50%; display: grid; place-items: center; border: 1px solid rgba(201,162,74,.4); color: var(--gold); }
+.res h3 { font-size: 11pt; margin-bottom: .8mm; }
+.res p { color: var(--muted); font-size: 9.5pt; }
+.measure { margin-top: auto; margin-bottom: 9mm; display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; }
+.measure > div { padding: 6mm; border-radius: 3.5mm; border: 1px solid var(--line-strong); background: var(--panel); }
+.mini { padding-left: 4.5mm; margin: 3mm 0 0; display: grid; gap: 2.5mm; color: var(--muted); font-size: 9.5pt; }
+.mini b { color: var(--text); }
+.bars { border-color: rgba(227,18,27,.35) !important; background: radial-gradient(ellipse 80% 100% at 100% 0%, rgba(227,18,27,.18), transparent 60%), var(--panel) !important; }
+.bar-row { display: grid; grid-template-columns: 12mm 1fr 30mm; align-items: center; gap: 3mm; margin-top: 4mm; }
+.bar-row small { color: var(--muted); font-size: 8pt; text-transform: uppercase; letter-spacing: .12em; }
+.bar-row b { font-family: var(--display); font-size: 9pt; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+.bar { height: 3.2mm; border-radius: 2mm; background: rgba(255,255,255,.06); overflow: hidden; }
+.bar span { display: block; height: 100%; border-radius: 2mm; background: linear-gradient(90deg, var(--red-bright), var(--red)); }
+.bar span.after { background: linear-gradient(90deg, var(--gold-soft), var(--gold)); }
+.bars p { color: var(--muted); font-size: 9.5pt; margin-top: 4.5mm; }
+
+/* before our call */
+.questions { margin: 0 0 6mm; padding-left: 5mm; display: grid; gap: 2mm; }
+.questions li { padding-left: 1.5mm; }
+.questions li::marker { color: var(--gold); font-family: var(--display); font-weight: 600; }
+.sheet { width: 100%; border-collapse: collapse; font-size: 8.5pt; }
+.sheet th { text-align: left; font-weight: 600; font-size: 7pt; letter-spacing: .18em; text-transform: uppercase; color: var(--gold); padding: 0 3mm 2.5mm 0; border-bottom: 1px solid var(--gold); }
+.sheet th:nth-child(1) { width: 55%; } .sheet th:nth-child(3) { width: 18%; }
+.sheet td { height: 8.5mm; border-bottom: 1px solid var(--line-strong); }
+.closing { margin-top: auto; margin-bottom: 9mm; gap: 5mm; }
+.founder, .contact { padding: 5.5mm 6mm; border-radius: 3.5mm; border: 1px solid var(--line-strong); background: var(--panel); }
+.founder h3 { font-size: 12pt; margin: 2.5mm 0 2mm; }
+.founder p { color: var(--muted); font-size: 9pt; line-height: 1.5; }
+.contact ul { list-style: none; padding: 0; margin: 3mm 0 0; display: grid; gap: 2.2mm; font-size: 9.5pt; }
+.contact li { display: flex; align-items: center; gap: 2.5mm; }
+.contact i { color: var(--gold); display: grid; }
+.seal-sign { display: flex; align-items: center; gap: 3mm; margin-top: 4.5mm; padding-top: 4mm; border-top: 1px solid var(--line); font-family: var(--roman); color: var(--gold); letter-spacing: .1em; font-size: 9.5pt; line-height: 1.3; }
+.seal-sign svg { width: 12mm; height: 12mm; }
+.seal-sign small { color: var(--muted); font-family: var(--body); letter-spacing: .06em; font-size: 8pt; }
+</style>
+</head>
+<body>
+<section class="page cover">
+  <svg class="clock-bg cover-clock" viewBox="0 0 1000 1000" aria-hidden="true"><circle cx="500" cy="500" r="490" fill="none" stroke="var(--gold)" stroke-width="3" opacity=".5"/><circle cx="500" cy="500" r="470" fill="none" stroke="var(--gold)" stroke-width="1" opacity=".25"/><circle cx="500" cy="500" r="300" fill="none" stroke="var(--red)" stroke-width="1.5" opacity=".35"/><line x1="500.0" y1="75.0" x2="500.0" y2="35.0" stroke="var(--gold)" stroke-width="5" stroke-linecap="round" opacity="0.8"/><line x1="546.5" y1="57.4" x2="548.6" y2="37.5" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" opacity="0.4"/><line x1="592.5" y1="64.7" x2="596.7" y2="45.2" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" opacity="0.4"/><line x1="637.5" y1="76.8" x2="643.7" y2="57.8" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" opacity="0.4"/><line x1="681.0" y1="93.5" x2="689.1" y2="75.2" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" opacity="0.4"/><line x1="712.5" y1="131.9" x2="732.5" y2="97.3" stroke="var(--gold)" stroke-width="5" stroke-linecap="round" opacity="0.8"/><line x1="761.6" y1="140.0" x2="773.3" y2="123.8" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" opacity="0.4"/><line x1="797.8" y1="169.3" x2="811.1" y2="154.4" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" opacity="0.4"/><line x1="830.7" y1="202.2" x2="845.6" y2="188.9" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" opacity="0.4"/><line x1="860.0" y1="238.4" x2="876.2" y2="226.7" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" opacity="0.4"/><line x1="868.1" y1="287.5" x2="902.7" y2="267.5" stroke="var(--gold)" stroke-width="5" stroke-linecap="round" opacity="0.8"/><line x1="906.5" y1="319.0" x2="924.8" y2="310.9" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" opacity="0.4"/><line x1="923.2" y1="362.5" x2="942.2" y2="356.3" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" opacity="0.4"/><line x1="935.3" y1="407.5" x2="954.8" y2="403.3" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" opacity="0.4"/><line x1="942.6" y1="453.5" x2="962.5" y2="451.4" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" opacity="0.4"/><line x1="925.0" y1="500.0" x2="965.0" y2="500.0" stroke="var(--gold)" stroke-width="5" stroke-linecap="round" opacity="0.8"/><line x1="942.6" y1="546.5" x2="962.5" y2="548.6" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" opacity="0.4"/><line x1="935.3" y1="592.5" x2="954.8" y2="596.7" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" opacity="0.4"/><line x1="923.2" y1="637.5" x2="942.2" y2="643.7" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" opacity="0.4"/><line x1="906.5" y1="681.0" x2="924.8" y2="689.1" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" opacity="0.4"/><line x1="868.1" y1="712.5" x2="902.7" y2="732.5" stroke="var(--gold)" stroke-width="5" stroke-linecap="round" opacity="0.8"/><line x1="860.0" y1="761.6" x2="876.2" y2="773.3" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" opacity="0.4"/><line x1="830.7" y1="797.8" x2="845.6" y2="811.1" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" opacity="0.4"/><line x1="797.8" y1="830.7" x2="811.1" y2="845.6" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" opacity="0.4"/><line x1="761.6" y1="860.0" x2="773.3" y2="876.2" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" opacity="0.4"/><line x1="712.5" y1="868.1" x2="732.5" y2="902.7" stroke="var(--gold)" stroke-width="5" stroke-linecap="round" opacity="0.8"/><line x1="681.0" y1="906.5" x2="689.1" y2="924.8" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" opacity="0.4"/><line x1="637.5" y1="923.2" x2="643.7" y2="942.2" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" opacity="0.4"/><line x1="592.5" y1="935.3" x2="596.7" y2="954.8" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" opacity="0.4"/><line x1="546.5" y1="942.6" x2="548.6" y2="962.5" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" opacity="0.4"/><line x1="500.0" y1="925.0" x2="500.0" y2="965.0" stroke="var(--gold)" stroke-width="5" stroke-linecap="round" opacity="0.8"/><line x1="453.5" y1="942.6" x2="451.4" y2="962.5" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" opacity="0.4"/><line x1="407.5" y1="935.3" x2="403.3" y2="954.8" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" opacity="0.4"/><line x1="362.5" y1="923.2" x2="356.3" y2="942.2" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" opacity="0.4"/><line x1="319.0" y1="906.5" x2="310.9" y2="924.8" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" opacity="0.4"/><line x1="287.5" y1="868.1" x2="267.5" y2="902.7" stroke="var(--gold)" stroke-width="5" stroke-linecap="round" opacity="0.8"/><line x1="238.4" y1="860.0" x2="226.7" y2="876.2" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" opacity="0.4"/><line x1="202.2" y1="830.7" x2="188.9" y2="845.6" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" opacity="0.4"/><line x1="169.3" y1="797.8" x2="154.4" y2="811.1" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" opacity="0.4"/><line x1="140.0" y1="761.6" x2="123.8" y2="773.3" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" opacity="0.4"/><line x1="131.9" y1="712.5" x2="97.3" y2="732.5" stroke="var(--gold)" stroke-width="5" stroke-linecap="round" opacity="0.8"/><line x1="93.5" y1="681.0" x2="75.2" y2="689.1" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" opacity="0.4"/><line x1="76.8" y1="637.5" x2="57.8" y2="643.7" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" opacity="0.4"/><line x1="64.7" y1="592.5" x2="45.2" y2="596.7" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" opacity="0.4"/><line x1="57.4" y1="546.5" x2="37.5" y2="548.6" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" opacity="0.4"/><line x1="75.0" y1="500.0" x2="35.0" y2="500.0" stroke="var(--gold)" stroke-width="5" stroke-linecap="round" opacity="0.8"/><line x1="57.4" y1="453.5" x2="37.5" y2="451.4" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" opacity="0.4"/><line x1="64.7" y1="407.5" x2="45.2" y2="403.3" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" opacity="0.4"/><line x1="76.8" y1="362.5" x2="57.8" y2="356.3" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" opacity="0.4"/><line x1="93.5" y1="319.0" x2="75.2" y2="310.9" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" opacity="0.4"/><line x1="131.9" y1="287.5" x2="97.3" y2="267.5" stroke="var(--gold)" stroke-width="5" stroke-linecap="round" opacity="0.8"/><line x1="140.0" y1="238.4" x2="123.8" y2="226.7" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" opacity="0.4"/><line x1="169.3" y1="202.2" x2="154.4" y2="188.9" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" opacity="0.4"/><line x1="202.2" y1="169.3" x2="188.9" y2="154.4" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" opacity="0.4"/><line x1="238.4" y1="140.0" x2="226.7" y2="123.8" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" opacity="0.4"/><line x1="287.5" y1="131.9" x2="267.5" y2="97.3" stroke="var(--gold)" stroke-width="5" stroke-linecap="round" opacity="0.8"/><line x1="319.0" y1="93.5" x2="310.9" y2="75.2" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" opacity="0.4"/><line x1="362.5" y1="76.8" x2="356.3" y2="57.8" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" opacity="0.4"/><line x1="407.5" y1="64.7" x2="403.3" y2="45.2" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" opacity="0.4"/><line x1="453.5" y1="57.4" x2="451.4" y2="37.5" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" opacity="0.4"/><text x="500.0" y="148.0" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-weight="700" font-size="52" fill="var(--gold)" opacity=".65">XII</text><text x="685.0" y="197.6" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-weight="700" font-size="52" fill="var(--gold)" opacity=".65">I</text><text x="820.4" y="333.0" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-weight="700" font-size="52" fill="var(--gold)" opacity=".65">II</text><text x="870.0" y="518.0" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-weight="700" font-size="52" fill="var(--gold)" opacity=".65">III</text><text x="820.4" y="703.0" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-weight="700" font-size="52" fill="var(--gold)" opacity=".65">IV</text><text x="685.0" y="838.4" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-weight="700" font-size="52" fill="var(--gold)" opacity=".65">V</text><text x="500.0" y="888.0" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-weight="700" font-size="52" fill="var(--gold)" opacity=".65">VI</text><text x="315.0" y="838.4" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-weight="700" font-size="52" fill="var(--gold)" opacity=".65">VII</text><text x="179.6" y="703.0" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-weight="700" font-size="52" fill="var(--gold)" opacity=".65">VIII</text><text x="130.0" y="518.0" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-weight="700" font-size="52" fill="var(--gold)" opacity=".65">IX</text><text x="179.6" y="333.0" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-weight="700" font-size="52" fill="var(--gold)" opacity=".65">X</text><text x="315.0" y="197.6" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-weight="700" font-size="52" fill="var(--gold)" opacity=".65">XI</text><line x1="500" y1="500" x2="330" y2="400" stroke="var(--gold)" stroke-width="12" stroke-linecap="round" opacity=".55"/><line x1="500" y1="500" x2="760" y2="350" stroke="var(--gold-soft)" stroke-width="7" stroke-linecap="round" opacity=".55"/><line x1="500" y1="560" x2="500" y2="90" stroke="var(--red)" stroke-width="3" stroke-linecap="round" opacity=".8"/><circle cx="500" cy="500" r="16" fill="var(--gold-soft)" opacity=".8"/></svg>
+  <div class="cover-top">
+    <div class="brand big"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Omni Tempus"><circle cx="50" cy="50" r="46" fill="none" stroke="#c9a24a" stroke-width="3"/><circle cx="50" cy="50" r="37" fill="none" stroke="#e3121b" stroke-width="1.6"/><g stroke="#c9a24a"><line x1="50.0" y1="10.0" x2="50.0" y2="6.5" stroke-width="3" stroke-linecap="round"/><line x1="70.0" y1="15.4" x2="71.8" y2="12.3" stroke-width="2" stroke-linecap="round"/><line x1="84.6" y1="30.0" x2="87.7" y2="28.2" stroke-width="2" stroke-linecap="round"/><line x1="90.0" y1="50.0" x2="93.5" y2="50.0" stroke-width="3" stroke-linecap="round"/><line x1="84.6" y1="70.0" x2="87.7" y2="71.7" stroke-width="2" stroke-linecap="round"/><line x1="70.0" y1="84.6" x2="71.8" y2="87.7" stroke-width="2" stroke-linecap="round"/><line x1="50.0" y1="90.0" x2="50.0" y2="93.5" stroke-width="3" stroke-linecap="round"/><line x1="30.0" y1="84.6" x2="28.2" y2="87.7" stroke-width="2" stroke-linecap="round"/><line x1="15.4" y1="70.0" x2="12.3" y2="71.8" stroke-width="2" stroke-linecap="round"/><line x1="10.0" y1="50.0" x2="6.5" y2="50.0" stroke-width="3" stroke-linecap="round"/><line x1="15.4" y1="30.0" x2="12.3" y2="28.2" stroke-width="2" stroke-linecap="round"/><line x1="30.0" y1="15.4" x2="28.2" y2="12.3" stroke-width="2" stroke-linecap="round"/></g><path fill="#e3121b" transform="translate(35.20 61.00) scale(0.03 -0.03) translate(-442.5 0)" d="M442 714Q562 714 650.5 669.5Q739 625 787.5 544.0Q836 463 836 350Q836 238 787.5 156.5Q739 75 650.5 30.5Q562 -14 442 -14Q322 -14 233.5 30.5Q145 75 97.0 156.0Q49 237 49 350Q49 462 97.0 543.5Q145 625 233.5 669.5Q322 714 442 714ZM442 28Q513 28 564.0 67.5Q615 107 643.0 179.0Q671 251 671 350Q671 449 643.0 521.0Q615 593 564.0 632.5Q513 672 442 672Q372 672 320.5 632.5Q269 593 241.0 521.0Q213 449 213 350Q213 251 241.0 179.0Q269 107 320.5 67.5Q372 28 442 28Z"/><circle cx="52.21" cy="51.5" r="2" fill="#c9a24a"/><path fill="#e3121b" transform="translate(67.01 61.00) scale(0.03 -0.03) translate(-334.0 0)" d="M409 697V0H259V697ZM654 701V659H14V701ZM654 662V544L644 545V556Q644 603 616.5 630.5Q589 658 542 659V662ZM654 719V690L532 701Q554 701 578.5 704.0Q603 707 624.0 711.0Q645 715 654 719ZM262 73V0H182V10Q182 10 188.5 10.0Q195 10 195 10Q221 10 239.5 28.5Q258 47 259 73ZM406 73H409Q410 47 428.5 28.5Q447 10 473 10Q473 10 479.5 10.0Q486 10 486 10V0H406ZM125 662V659Q79 658 51.5 630.5Q24 603 24 556V545L14 544V662ZM14 719Q24 715 44.5 711.0Q65 707 90.0 704.0Q115 701 136 701L14 690Z"/></svg><span>OMNI <b>TEMPUS</b><small>AI Automation Agency</small></span></div>
+  </div>
+  <div class="cover-main">
+    <span class="eyebrow">Client guide · Read before our call</span>
+    <h1>Give your team<br>their <span class="grad">time back.</span></h1>
+    <p class="lede">How Omni Tempus finds the work that's quietly costing your business, and hands it to AI. It takes about five minutes to read, and it'll make our first call far more useful.</p>
+    <ol class="contents">
+      <li><b>01</b><span>The Reason</span><small>What busywork really costs</small></li>
+      <li><b>02</b><span>The Plan</span><small>How we work, start to finish</small></li>
+      <li><b>03</b><span>The Action</span><small>What we actually build</small></li>
+      <li><b>04</b><span>The Results</span><small>What changes, and how we measure it</small></li>
+    </ol>
+  </div>
+  <div class="cover-foot">
+    <div class="fill"><small>Prepared for</small><span></span></div>
+    <div class="fill"><small>Call date</small><span></span></div>
+  </div>
+</section><section class="page">
+  <header class="pg-head">
+  <div class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Omni Tempus"><circle cx="50" cy="50" r="46" fill="none" stroke="#c9a24a" stroke-width="3"/><circle cx="50" cy="50" r="37" fill="none" stroke="#e3121b" stroke-width="1.6"/><g stroke="#c9a24a"><line x1="50.0" y1="10.0" x2="50.0" y2="6.5" stroke-width="3" stroke-linecap="round"/><line x1="70.0" y1="15.4" x2="71.8" y2="12.3" stroke-width="2" stroke-linecap="round"/><line x1="84.6" y1="30.0" x2="87.7" y2="28.2" stroke-width="2" stroke-linecap="round"/><line x1="90.0" y1="50.0" x2="93.5" y2="50.0" stroke-width="3" stroke-linecap="round"/><line x1="84.6" y1="70.0" x2="87.7" y2="71.7" stroke-width="2" stroke-linecap="round"/><line x1="70.0" y1="84.6" x2="71.8" y2="87.7" stroke-width="2" stroke-linecap="round"/><line x1="50.0" y1="90.0" x2="50.0" y2="93.5" stroke-width="3" stroke-linecap="round"/><line x1="30.0" y1="84.6" x2="28.2" y2="87.7" stroke-width="2" stroke-linecap="round"/><line x1="15.4" y1="70.0" x2="12.3" y2="71.8" stroke-width="2" stroke-linecap="round"/><line x1="10.0" y1="50.0" x2="6.5" y2="50.0" stroke-width="3" stroke-linecap="round"/><line x1="15.4" y1="30.0" x2="12.3" y2="28.2" stroke-width="2" stroke-linecap="round"/><line x1="30.0" y1="15.4" x2="28.2" y2="12.3" stroke-width="2" stroke-linecap="round"/></g><path fill="#e3121b" transform="translate(35.20 61.00) scale(0.03 -0.03) translate(-442.5 0)" d="M442 714Q562 714 650.5 669.5Q739 625 787.5 544.0Q836 463 836 350Q836 238 787.5 156.5Q739 75 650.5 30.5Q562 -14 442 -14Q322 -14 233.5 30.5Q145 75 97.0 156.0Q49 237 49 350Q49 462 97.0 543.5Q145 625 233.5 669.5Q322 714 442 714ZM442 28Q513 28 564.0 67.5Q615 107 643.0 179.0Q671 251 671 350Q671 449 643.0 521.0Q615 593 564.0 632.5Q513 672 442 672Q372 672 320.5 632.5Q269 593 241.0 521.0Q213 449 213 350Q213 251 241.0 179.0Q269 107 320.5 67.5Q372 28 442 28Z"/><circle cx="52.21" cy="51.5" r="2" fill="#c9a24a"/><path fill="#e3121b" transform="translate(67.01 61.00) scale(0.03 -0.03) translate(-334.0 0)" d="M409 697V0H259V697ZM654 701V659H14V701ZM654 662V544L644 545V556Q644 603 616.5 630.5Q589 658 542 659V662ZM654 719V690L532 701Q554 701 578.5 704.0Q603 707 624.0 711.0Q645 715 654 719ZM262 73V0H182V10Q182 10 188.5 10.0Q195 10 195 10Q221 10 239.5 28.5Q258 47 259 73ZM406 73H409Q410 47 428.5 28.5Q447 10 473 10Q473 10 479.5 10.0Q486 10 486 10V0H406ZM125 662V659Q79 658 51.5 630.5Q24 603 24 556V545L14 544V662ZM14 719Q24 715 44.5 711.0Q65 707 90.0 704.0Q115 701 136 701L14 690Z"/></svg><span>OMNI <b>TEMPUS</b></span></div>
+  <div class="pg-section">01 · The Reason</div>
+</header>
+  <div class="pg-body">
+    <span class="eyebrow">01 · The Reason</span>
+    <h2>The most expensive work is the work <span class="accent">nobody sees.</span></h2>
+    <p class="intro">Every business has tasks that repeat every day or every week. Each one feels small, so nobody measures it. Nobody sends you an invoice for it either. But added up across a team and a year, it's one of the biggest costs your business has, and it never shows up on a balance sheet.</p>
+
+    <div class="two">
+      <div>
+        <h3>Where the time usually goes</h3>
+        <ul class="tasks"><li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></i>Typing the same data into two or three systems</li><li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg></i>Sorting the inbox and writing the same replies</li><li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 7c0-5.3-8-5.3-8 0v13M6 20h12M6 13h8"/></svg></i>Chasing unpaid invoices</li><li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></i>Booking, rescheduling and sending reminders</li><li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></i>Following up leads, often too late</li><li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-6"/></svg></i>Building the same report every week</li></ul>
+      </div>
+      <div>
+        <h3>Signs it's costing you</h3>
+        <ul class="ticks">
+          <li>Enquiries wait hours, or days, for a reply</li>
+          <li>The same information gets typed in more than once</li>
+          <li>Small mistakes creep in and take time to fix</li>
+          <li>People stay late to catch up on admin</li>
+          <li>Follow-ups depend on someone remembering</li>
+          <li>You can't grow without hiring more admin help</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="example">
+      <span class="eyebrow">An example</span>
+      <div class="sum">
+        <div><b>5</b><small>people</small></div><em>×</em>
+        <div><b>8 hrs</b><small>a week each on repetitive work</small></div><em>×</em>
+        <div><b>£20</b><small>an hour, wage + overheads</small></div><em>×</em>
+        <div><b>46</b><small>working weeks</small></div><em>=</em>
+        <div class="total"><b>£36,800</b><small>a year</small></div>
+      </div>
+      <p>Automate 60% of that and the business gets back <strong>£22,080 and 1,104 hours a year</strong>. That's about 147 working days.</p>
+      <p class="note">An illustration, not a quote. We work out your real figures together on the call.</p>
+    </div>
+  </div>
+  <footer class="pg-foot"><span class="motto">Tempus servamus · We save time</span><span>your-domain.com</span><span class="pgn">02 / 06</span></footer>
+</section><section class="page">
+  <header class="pg-head">
+  <div class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Omni Tempus"><circle cx="50" cy="50" r="46" fill="none" stroke="#c9a24a" stroke-width="3"/><circle cx="50" cy="50" r="37" fill="none" stroke="#e3121b" stroke-width="1.6"/><g stroke="#c9a24a"><line x1="50.0" y1="10.0" x2="50.0" y2="6.5" stroke-width="3" stroke-linecap="round"/><line x1="70.0" y1="15.4" x2="71.8" y2="12.3" stroke-width="2" stroke-linecap="round"/><line x1="84.6" y1="30.0" x2="87.7" y2="28.2" stroke-width="2" stroke-linecap="round"/><line x1="90.0" y1="50.0" x2="93.5" y2="50.0" stroke-width="3" stroke-linecap="round"/><line x1="84.6" y1="70.0" x2="87.7" y2="71.7" stroke-width="2" stroke-linecap="round"/><line x1="70.0" y1="84.6" x2="71.8" y2="87.7" stroke-width="2" stroke-linecap="round"/><line x1="50.0" y1="90.0" x2="50.0" y2="93.5" stroke-width="3" stroke-linecap="round"/><line x1="30.0" y1="84.6" x2="28.2" y2="87.7" stroke-width="2" stroke-linecap="round"/><line x1="15.4" y1="70.0" x2="12.3" y2="71.8" stroke-width="2" stroke-linecap="round"/><line x1="10.0" y1="50.0" x2="6.5" y2="50.0" stroke-width="3" stroke-linecap="round"/><line x1="15.4" y1="30.0" x2="12.3" y2="28.2" stroke-width="2" stroke-linecap="round"/><line x1="30.0" y1="15.4" x2="28.2" y2="12.3" stroke-width="2" stroke-linecap="round"/></g><path fill="#e3121b" transform="translate(35.20 61.00) scale(0.03 -0.03) translate(-442.5 0)" d="M442 714Q562 714 650.5 669.5Q739 625 787.5 544.0Q836 463 836 350Q836 238 787.5 156.5Q739 75 650.5 30.5Q562 -14 442 -14Q322 -14 233.5 30.5Q145 75 97.0 156.0Q49 237 49 350Q49 462 97.0 543.5Q145 625 233.5 669.5Q322 714 442 714ZM442 28Q513 28 564.0 67.5Q615 107 643.0 179.0Q671 251 671 350Q671 449 643.0 521.0Q615 593 564.0 632.5Q513 672 442 672Q372 672 320.5 632.5Q269 593 241.0 521.0Q213 449 213 350Q213 251 241.0 179.0Q269 107 320.5 67.5Q372 28 442 28Z"/><circle cx="52.21" cy="51.5" r="2" fill="#c9a24a"/><path fill="#e3121b" transform="translate(67.01 61.00) scale(0.03 -0.03) translate(-334.0 0)" d="M409 697V0H259V697ZM654 701V659H14V701ZM654 662V544L644 545V556Q644 603 616.5 630.5Q589 658 542 659V662ZM654 719V690L532 701Q554 701 578.5 704.0Q603 707 624.0 711.0Q645 715 654 719ZM262 73V0H182V10Q182 10 188.5 10.0Q195 10 195 10Q221 10 239.5 28.5Q258 47 259 73ZM406 73H409Q410 47 428.5 28.5Q447 10 473 10Q473 10 479.5 10.0Q486 10 486 10V0H406ZM125 662V659Q79 658 51.5 630.5Q24 603 24 556V545L14 544V662ZM14 719Q24 715 44.5 711.0Q65 707 90.0 704.0Q115 701 136 701L14 690Z"/></svg><span>OMNI <b>TEMPUS</b></span></div>
+  <div class="pg-section">02 · The Plan</div>
+</header>
+  <div class="pg-body">
+    <span class="eyebrow">02 · The Plan</span>
+    <h2>A simple plan, from <span class="accent">first call</span> to first hour saved.</h2>
+    <p class="intro">You always know what's happening, what it costs and what it will return. No jargon, and nothing changes in your business without your sign-off.</p>
+    <ol class="steps">
+      <li><div class="step-n">01</div><div><h3>Discovery call</h3><p>We learn how your business runs day to day: who does what, which tools you use, and where things wait or slip.</p><p class="you"><b>You get</b>Walk us through a typical week. No preparation needed beyond page 6.</p></div></li><li><div class="step-n">02</div><div><h3>Cost & opportunity map</h3><p>We list the repetitive tasks we found, put an hours and pounds figure on each, and rank them by what automating them would return.</p><p class="you"><b>You get</b>A clear written plan with costs, so you can decide with no obligation.</p></div></li><li><div class="step-n">03</div><div><h3>Build & test</h3><p>We build the automations around the tools you already use, and test them on real work alongside your team before anything goes live.</p><p class="you"><b>You get</b>Updates as we go, and a say before anything changes.</p></div></li><li><div class="step-n">04</div><div><h3>Launch & support</h3><p>We switch it on, show your team how it works, then keep monitoring and improving it.</p><p class="you"><b>You get</b>A system that keeps saving time long after launch day.</p></div></li>
+    </ol>
+    <div class="promise">
+      <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></i><b>ROI first</b><span>If something won't save you more than it costs, we'll tell you, and we won't build it.</span></div>
+      <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></i><b>People first</b><span>Automation frees your team up for better work. It doesn't push them out.</span></div>
+      <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-11.9 7.6L3 21l1.9-6.1A8.4 8.4 0 1 1 21 11.5z"/></svg></i><b>Plain English</b><span>You'll always understand what we've built and why.</span></div>
+    </div>
+  </div>
+  <footer class="pg-foot"><span class="motto">Tempus servamus · We save time</span><span>your-domain.com</span><span class="pgn">03 / 06</span></footer>
+</section><section class="page">
+  <header class="pg-head">
+  <div class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Omni Tempus"><circle cx="50" cy="50" r="46" fill="none" stroke="#c9a24a" stroke-width="3"/><circle cx="50" cy="50" r="37" fill="none" stroke="#e3121b" stroke-width="1.6"/><g stroke="#c9a24a"><line x1="50.0" y1="10.0" x2="50.0" y2="6.5" stroke-width="3" stroke-linecap="round"/><line x1="70.0" y1="15.4" x2="71.8" y2="12.3" stroke-width="2" stroke-linecap="round"/><line x1="84.6" y1="30.0" x2="87.7" y2="28.2" stroke-width="2" stroke-linecap="round"/><line x1="90.0" y1="50.0" x2="93.5" y2="50.0" stroke-width="3" stroke-linecap="round"/><line x1="84.6" y1="70.0" x2="87.7" y2="71.7" stroke-width="2" stroke-linecap="round"/><line x1="70.0" y1="84.6" x2="71.8" y2="87.7" stroke-width="2" stroke-linecap="round"/><line x1="50.0" y1="90.0" x2="50.0" y2="93.5" stroke-width="3" stroke-linecap="round"/><line x1="30.0" y1="84.6" x2="28.2" y2="87.7" stroke-width="2" stroke-linecap="round"/><line x1="15.4" y1="70.0" x2="12.3" y2="71.8" stroke-width="2" stroke-linecap="round"/><line x1="10.0" y1="50.0" x2="6.5" y2="50.0" stroke-width="3" stroke-linecap="round"/><line x1="15.4" y1="30.0" x2="12.3" y2="28.2" stroke-width="2" stroke-linecap="round"/><line x1="30.0" y1="15.4" x2="28.2" y2="12.3" stroke-width="2" stroke-linecap="round"/></g><path fill="#e3121b" transform="translate(35.20 61.00) scale(0.03 -0.03) translate(-442.5 0)" d="M442 714Q562 714 650.5 669.5Q739 625 787.5 544.0Q836 463 836 350Q836 238 787.5 156.5Q739 75 650.5 30.5Q562 -14 442 -14Q322 -14 233.5 30.5Q145 75 97.0 156.0Q49 237 49 350Q49 462 97.0 543.5Q145 625 233.5 669.5Q322 714 442 714ZM442 28Q513 28 564.0 67.5Q615 107 643.0 179.0Q671 251 671 350Q671 449 643.0 521.0Q615 593 564.0 632.5Q513 672 442 672Q372 672 320.5 632.5Q269 593 241.0 521.0Q213 449 213 350Q213 251 241.0 179.0Q269 107 320.5 67.5Q372 28 442 28Z"/><circle cx="52.21" cy="51.5" r="2" fill="#c9a24a"/><path fill="#e3121b" transform="translate(67.01 61.00) scale(0.03 -0.03) translate(-334.0 0)" d="M409 697V0H259V697ZM654 701V659H14V701ZM654 662V544L644 545V556Q644 603 616.5 630.5Q589 658 542 659V662ZM654 719V690L532 701Q554 701 578.5 704.0Q603 707 624.0 711.0Q645 715 654 719ZM262 73V0H182V10Q182 10 188.5 10.0Q195 10 195 10Q221 10 239.5 28.5Q258 47 259 73ZM406 73H409Q410 47 428.5 28.5Q447 10 473 10Q473 10 479.5 10.0Q486 10 486 10V0H406ZM125 662V659Q79 658 51.5 630.5Q24 603 24 556V545L14 544V662ZM14 719Q24 715 44.5 711.0Q65 707 90.0 704.0Q115 701 136 701L14 690Z"/></svg><span>OMNI <b>TEMPUS</b></span></div>
+  <div class="pg-section">03 · The Action</div>
+</header>
+  <div class="pg-body">
+    <span class="eyebrow">03 · The Action</span>
+    <h2>What we <span class="accent">actually build.</span></h2>
+    <p class="intro">AI agents and automated workflows that take over repetitive tasks, built around the tools you already use. Some typical examples:</p>
+    <div class="actions">
+      <div class="act"><div class="act-h"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></i><h3>Lead follow-up</h3></div><p class="before"><b>Before</b>New enquiries sit in an inbox until someone gets to them.</p><p class="after"><b>After</b>Every lead gets a reply within minutes and lands in your CRM, with follow-ups scheduled.</p></div><div class="act"><div class="act-h"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg></i><h3>Inbox triage</h3></div><p class="before"><b>Before</b>Someone spends the first hour of each day sorting email.</p><p class="after"><b>After</b>Emails are sorted, tagged and given a draft reply ready to check and send.</p></div><div class="act"><div class="act-h"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 7c0-5.3-8-5.3-8 0v13M6 20h12M6 13h8"/></svg></i><h3>Invoice chasing</h3></div><p class="before"><b>Before</b>Reminders go out when someone remembers.</p><p class="after"><b>After</b>Polite reminders go out on schedule, and you're told who has paid.</p></div><div class="act"><div class="act-h"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></i><h3>Data entry</h3></div><p class="before"><b>Before</b>The same details are typed into several systems.</p><p class="after"><b>After</b>Information is entered once and flows to every system that needs it.</p></div><div class="act"><div class="act-h"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-6"/></svg></i><h3>Reporting</h3></div><p class="before"><b>Before</b>A weekly report takes half a day to pull together.</p><p class="after"><b>After</b>The report builds itself and arrives in your inbox.</p></div><div class="act"><div class="act-h"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></i><h3>Bookings & reminders</h3></div><p class="before"><b>Before</b>Phone and email tag to arrange a time.</p><p class="after"><b>After</b>Customers book and reschedule themselves, and reminders go out automatically.</p></div>
+    </div>
+    <div class="two tight">
+      <div class="panel">
+        <h3>Works with the tools you already use</h3>
+        <p>Email (Gmail and Outlook), spreadsheets (Excel and Google Sheets), your CRM, calendars, accounting software and more. No rip-and-replace.</p>
+      </div>
+      <div class="panel">
+        <h3>What we need from you</h3>
+        <ul class="ticks small">
+          <li>One main point of contact</li>
+          <li>Access to the tools involved</li>
+          <li>A little of your team's time to give feedback during testing</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <footer class="pg-foot"><span class="motto">Tempus servamus · We save time</span><span>your-domain.com</span><span class="pgn">04 / 06</span></footer>
+</section><section class="page">
+  <header class="pg-head">
+  <div class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Omni Tempus"><circle cx="50" cy="50" r="46" fill="none" stroke="#c9a24a" stroke-width="3"/><circle cx="50" cy="50" r="37" fill="none" stroke="#e3121b" stroke-width="1.6"/><g stroke="#c9a24a"><line x1="50.0" y1="10.0" x2="50.0" y2="6.5" stroke-width="3" stroke-linecap="round"/><line x1="70.0" y1="15.4" x2="71.8" y2="12.3" stroke-width="2" stroke-linecap="round"/><line x1="84.6" y1="30.0" x2="87.7" y2="28.2" stroke-width="2" stroke-linecap="round"/><line x1="90.0" y1="50.0" x2="93.5" y2="50.0" stroke-width="3" stroke-linecap="round"/><line x1="84.6" y1="70.0" x2="87.7" y2="71.7" stroke-width="2" stroke-linecap="round"/><line x1="70.0" y1="84.6" x2="71.8" y2="87.7" stroke-width="2" stroke-linecap="round"/><line x1="50.0" y1="90.0" x2="50.0" y2="93.5" stroke-width="3" stroke-linecap="round"/><line x1="30.0" y1="84.6" x2="28.2" y2="87.7" stroke-width="2" stroke-linecap="round"/><line x1="15.4" y1="70.0" x2="12.3" y2="71.8" stroke-width="2" stroke-linecap="round"/><line x1="10.0" y1="50.0" x2="6.5" y2="50.0" stroke-width="3" stroke-linecap="round"/><line x1="15.4" y1="30.0" x2="12.3" y2="28.2" stroke-width="2" stroke-linecap="round"/><line x1="30.0" y1="15.4" x2="28.2" y2="12.3" stroke-width="2" stroke-linecap="round"/></g><path fill="#e3121b" transform="translate(35.20 61.00) scale(0.03 -0.03) translate(-442.5 0)" d="M442 714Q562 714 650.5 669.5Q739 625 787.5 544.0Q836 463 836 350Q836 238 787.5 156.5Q739 75 650.5 30.5Q562 -14 442 -14Q322 -14 233.5 30.5Q145 75 97.0 156.0Q49 237 49 350Q49 462 97.0 543.5Q145 625 233.5 669.5Q322 714 442 714ZM442 28Q513 28 564.0 67.5Q615 107 643.0 179.0Q671 251 671 350Q671 449 643.0 521.0Q615 593 564.0 632.5Q513 672 442 672Q372 672 320.5 632.5Q269 593 241.0 521.0Q213 449 213 350Q213 251 241.0 179.0Q269 107 320.5 67.5Q372 28 442 28Z"/><circle cx="52.21" cy="51.5" r="2" fill="#c9a24a"/><path fill="#e3121b" transform="translate(67.01 61.00) scale(0.03 -0.03) translate(-334.0 0)" d="M409 697V0H259V697ZM654 701V659H14V701ZM654 662V544L644 545V556Q644 603 616.5 630.5Q589 658 542 659V662ZM654 719V690L532 701Q554 701 578.5 704.0Q603 707 624.0 711.0Q645 715 654 719ZM262 73V0H182V10Q182 10 188.5 10.0Q195 10 195 10Q221 10 239.5 28.5Q258 47 259 73ZM406 73H409Q410 47 428.5 28.5Q447 10 473 10Q473 10 479.5 10.0Q486 10 486 10V0H406ZM125 662V659Q79 658 51.5 630.5Q24 603 24 556V545L14 544V662ZM14 719Q24 715 44.5 711.0Q65 707 90.0 704.0Q115 701 136 701L14 690Z"/></svg><span>OMNI <b>TEMPUS</b></span></div>
+  <div class="pg-section">04 · The Results</div>
+</header>
+  <div class="pg-body">
+    <span class="eyebrow">04 · The Results</span>
+    <h2>Results you can <span class="accent">measure.</span></h2>
+    <p class="intro">Before we build anything, we agree what success looks like, in hours and pounds. Then we track it.</p>
+
+    <div class="results"><div class="res"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></i><div><h3>Hours back every week</h3><p>Your team spends its time on customers and growth, not copy-and-paste.</p></div></div><div class="res"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></i><div><h3>Fewer mistakes</h3><p>Tasks run the same way every time, with no typos or forgotten steps.</p></div></div><div class="res"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></i><div><h3>Faster replies</h3><p>Customers and leads hear back in minutes, not hours.</p></div></div><div class="res"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></i><div><h3>Nothing slips</h3><p>Follow-ups, reminders and chasers happen without anyone remembering.</p></div></div><div class="res"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 6 13.5 15.5l-5-5L1 18"/><path d="M17 6h6v6"/></svg></i><div><h3>Room to grow</h3><p>Take on more work without adding more admin headcount.</p></div></div></div>
+
+    <div class="measure">
+      <div>
+        <h3>How we measure it</h3>
+        <ol class="mini">
+          <li><b>Baseline.</b> Before we build, we record how long each task takes today and what it costs.</li>
+          <li><b>Track.</b> After launch, we measure the time each automation saves.</li>
+          <li><b>Review.</b> We go through the numbers with you regularly and improve what we can.</li>
+        </ol>
+      </div>
+      <div class="bars">
+        <span class="eyebrow">The example from page 2</span>
+        <div class="bar-row"><small>Before</small><div class="bar"><span style="width:100%"></span></div><b>40 hrs a week</b></div>
+        <div class="bar-row"><small>After</small><div class="bar"><span class="after" style="width:40%"></span></div><b>16 hrs a week</b></div>
+        <p><strong>24 hours a week</strong> handed back to the team. That's £22,080 a year in the example.</p>
+        <p class="note">Illustrative figures. Yours will come from your cost &amp; opportunity map.</p>
+      </div>
+    </div>
+  </div>
+  <footer class="pg-foot"><span class="motto">Tempus servamus · We save time</span><span>your-domain.com</span><span class="pgn">05 / 06</span></footer>
+</section><section class="page">
+  <header class="pg-head">
+  <div class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Omni Tempus"><circle cx="50" cy="50" r="46" fill="none" stroke="#c9a24a" stroke-width="3"/><circle cx="50" cy="50" r="37" fill="none" stroke="#e3121b" stroke-width="1.6"/><g stroke="#c9a24a"><line x1="50.0" y1="10.0" x2="50.0" y2="6.5" stroke-width="3" stroke-linecap="round"/><line x1="70.0" y1="15.4" x2="71.8" y2="12.3" stroke-width="2" stroke-linecap="round"/><line x1="84.6" y1="30.0" x2="87.7" y2="28.2" stroke-width="2" stroke-linecap="round"/><line x1="90.0" y1="50.0" x2="93.5" y2="50.0" stroke-width="3" stroke-linecap="round"/><line x1="84.6" y1="70.0" x2="87.7" y2="71.7" stroke-width="2" stroke-linecap="round"/><line x1="70.0" y1="84.6" x2="71.8" y2="87.7" stroke-width="2" stroke-linecap="round"/><line x1="50.0" y1="90.0" x2="50.0" y2="93.5" stroke-width="3" stroke-linecap="round"/><line x1="30.0" y1="84.6" x2="28.2" y2="87.7" stroke-width="2" stroke-linecap="round"/><line x1="15.4" y1="70.0" x2="12.3" y2="71.8" stroke-width="2" stroke-linecap="round"/><line x1="10.0" y1="50.0" x2="6.5" y2="50.0" stroke-width="3" stroke-linecap="round"/><line x1="15.4" y1="30.0" x2="12.3" y2="28.2" stroke-width="2" stroke-linecap="round"/><line x1="30.0" y1="15.4" x2="28.2" y2="12.3" stroke-width="2" stroke-linecap="round"/></g><path fill="#e3121b" transform="translate(35.20 61.00) scale(0.03 -0.03) translate(-442.5 0)" d="M442 714Q562 714 650.5 669.5Q739 625 787.5 544.0Q836 463 836 350Q836 238 787.5 156.5Q739 75 650.5 30.5Q562 -14 442 -14Q322 -14 233.5 30.5Q145 75 97.0 156.0Q49 237 49 350Q49 462 97.0 543.5Q145 625 233.5 669.5Q322 714 442 714ZM442 28Q513 28 564.0 67.5Q615 107 643.0 179.0Q671 251 671 350Q671 449 643.0 521.0Q615 593 564.0 632.5Q513 672 442 672Q372 672 320.5 632.5Q269 593 241.0 521.0Q213 449 213 350Q213 251 241.0 179.0Q269 107 320.5 67.5Q372 28 442 28Z"/><circle cx="52.21" cy="51.5" r="2" fill="#c9a24a"/><path fill="#e3121b" transform="translate(67.01 61.00) scale(0.03 -0.03) translate(-334.0 0)" d="M409 697V0H259V697ZM654 701V659H14V701ZM654 662V544L644 545V556Q644 603 616.5 630.5Q589 658 542 659V662ZM654 719V690L532 701Q554 701 578.5 704.0Q603 707 624.0 711.0Q645 715 654 719ZM262 73V0H182V10Q182 10 188.5 10.0Q195 10 195 10Q221 10 239.5 28.5Q258 47 259 73ZM406 73H409Q410 47 428.5 28.5Q447 10 473 10Q473 10 479.5 10.0Q486 10 486 10V0H406ZM125 662V659Q79 658 51.5 630.5Q24 603 24 556V545L14 544V662ZM14 719Q24 715 44.5 711.0Q65 707 90.0 704.0Q115 701 136 701L14 690Z"/></svg><span>OMNI <b>TEMPUS</b></span></div>
+  <div class="pg-section">Before our call</div>
+</header>
+  <div class="pg-body">
+    <span class="eyebrow">Before our call</span>
+    <h2>Get the most from <span class="accent">our call.</span></h2>
+    <p class="intro">Have a quick think about these questions. Rough answers are perfect. Jot down a few tasks below and bring them along.</p>
+    <ol class="questions"><li>Which tasks does your team repeat every day or every week?</li><li>Where do things wait, slip or get forgotten?</li><li>Which tools and systems do you use day to day?</li><li>If you got 10 hours back each week, what would you do with them?</li><li>Who else should join the call?</li></ol>
+
+    <table class="sheet">
+      <thead><tr><th>Repetitive task</th><th>Who does it</th><th>Hours a week</th></tr></thead>
+      <tbody><tr><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td></tr></tbody>
+    </table>
+
+    <div class="two closing">
+      <div class="founder">
+        <span class="eyebrow">Who you'll speak to</span>
+        <h3>Jonny, Founder</h3>
+        <p>I've worked at a Big 4 firm, in the mining industry and in recruitment, and travelled the world along the way. In every one of those places I saw good people losing hours to work nobody noticed. Away from my desk I run marathons and ultra marathons, so I know what it takes to go the distance, and that's how I work with clients.</p>
+      </div>
+      <div class="contact">
+        <span class="eyebrow">Get in touch</span>
+        <ul>
+          <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg></i>hello@your-domain.com</li>
+          <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></i>+44 0000 000000</li>
+          <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-11.9 7.6L3 21l1.9-6.1A8.4 8.4 0 1 1 21 11.5z"/></svg></i>WhatsApp +44 0000 000000</li>
+          <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg></i>your-domain.com</li>
+        </ul>
+        <div class="seal-sign"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Omni Tempus"><circle cx="50" cy="50" r="46" fill="none" stroke="#c9a24a" stroke-width="3"/><circle cx="50" cy="50" r="37" fill="none" stroke="#e3121b" stroke-width="1.6"/><g stroke="#c9a24a"><line x1="50.0" y1="10.0" x2="50.0" y2="6.5" stroke-width="3" stroke-linecap="round"/><line x1="70.0" y1="15.4" x2="71.8" y2="12.3" stroke-width="2" stroke-linecap="round"/><line x1="84.6" y1="30.0" x2="87.7" y2="28.2" stroke-width="2" stroke-linecap="round"/><line x1="90.0" y1="50.0" x2="93.5" y2="50.0" stroke-width="3" stroke-linecap="round"/><line x1="84.6" y1="70.0" x2="87.7" y2="71.7" stroke-width="2" stroke-linecap="round"/><line x1="70.0" y1="84.6" x2="71.8" y2="87.7" stroke-width="2" stroke-linecap="round"/><line x1="50.0" y1="90.0" x2="50.0" y2="93.5" stroke-width="3" stroke-linecap="round"/><line x1="30.0" y1="84.6" x2="28.2" y2="87.7" stroke-width="2" stroke-linecap="round"/><line x1="15.4" y1="70.0" x2="12.3" y2="71.8" stroke-width="2" stroke-linecap="round"/><line x1="10.0" y1="50.0" x2="6.5" y2="50.0" stroke-width="3" stroke-linecap="round"/><line x1="15.4" y1="30.0" x2="12.3" y2="28.2" stroke-width="2" stroke-linecap="round"/><line x1="30.0" y1="15.4" x2="28.2" y2="12.3" stroke-width="2" stroke-linecap="round"/></g><path fill="#e3121b" transform="translate(35.20 61.00) scale(0.03 -0.03) translate(-442.5 0)" d="M442 714Q562 714 650.5 669.5Q739 625 787.5 544.0Q836 463 836 350Q836 238 787.5 156.5Q739 75 650.5 30.5Q562 -14 442 -14Q322 -14 233.5 30.5Q145 75 97.0 156.0Q49 237 49 350Q49 462 97.0 543.5Q145 625 233.5 669.5Q322 714 442 714ZM442 28Q513 28 564.0 67.5Q615 107 643.0 179.0Q671 251 671 350Q671 449 643.0 521.0Q615 593 564.0 632.5Q513 672 442 672Q372 672 320.5 632.5Q269 593 241.0 521.0Q213 449 213 350Q213 251 241.0 179.0Q269 107 320.5 67.5Q372 28 442 28Z"/><circle cx="52.21" cy="51.5" r="2" fill="#c9a24a"/><path fill="#e3121b" transform="translate(67.01 61.00) scale(0.03 -0.03) translate(-334.0 0)" d="M409 697V0H259V697ZM654 701V659H14V701ZM654 662V544L644 545V556Q644 603 616.5 630.5Q589 658 542 659V662ZM654 719V690L532 701Q554 701 578.5 704.0Q603 707 624.0 711.0Q645 715 654 719ZM262 73V0H182V10Q182 10 188.5 10.0Q195 10 195 10Q221 10 239.5 28.5Q258 47 259 73ZM406 73H409Q410 47 428.5 28.5Q447 10 473 10Q473 10 479.5 10.0Q486 10 486 10V0H406ZM125 662V659Q79 658 51.5 630.5Q24 603 24 556V545L14 544V662ZM14 719Q24 715 44.5 711.0Q65 707 90.0 704.0Q115 701 136 701L14 690Z"/></svg><span>Tempus servamus<br><small>We save time</small></span></div>
+      </div>
+    </div>
+  </div>
+  <footer class="pg-foot"><span class="motto">Tempus servamus · We save time</span><span>your-domain.com</span><span class="pgn">06 / 06</span></footer>
+</section>
+</body>
+</html>
